@@ -2,10 +2,9 @@ name: Marcoharja - jalan otomatis
 
 # Aktif 24 jam walau laptop mati: terbitkan post terjadwal, balas komentar (Claude), perpanjang token,
 # dan tulis post isu yang lagi ramai kalau laptop tidak sempat posting di slot 07/12/16/19/21.
+# Jadwal otomatis DIMATIKAN 2026-11-19: semua kerja harian pindah ke rutin cloud Claude (tepat waktu, 24 jam).
+# Jadwal GitHub di akun ini molor berjam-jam. Workflow ini tetap bisa dijalankan manual sebagai cadangan.
 on:
-  schedule:
-    - cron: "7 */3 * * *"      # tiap 3 jam, 24 jam: 07:07 10:07 13:07 16:07 19:07 22:07 01:07 04:07 WIB
-    - cron: "40 0,5,9,12,14 * * *"  # 07:40 12:40 16:40 19:40 21:40 WIB: penulis cadangan (dilewati kalau laptop sudah posting)
   workflow_dispatch:
     inputs:
       konten:

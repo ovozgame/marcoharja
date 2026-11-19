@@ -1,4 +1,5 @@
-"""Balas komentar otomatis tanpa laptop (dijalankan GitHub Actions). Penulis balasan: Claude (Anthropic API).
+"""Balas komentar otomatis tanpa laptop (dijalankan GitHub Actions). Penulis balasan: Claude (Anthropic API,
+model di marco/claude.py, bawaan Haiku 5.5).
 
 Butuh ANTHROPIC_API_KEY. Tanpa kunci itu, langkah ini dilewati dengan tenang.
 """
@@ -11,7 +12,6 @@ from .api import GalatAPI, Threads, panjang
 from .dasar import AKAR, log, pengaturan
 from .posting import ciri_ai
 
-MODEL = os.environ.get("MARCO_MODEL", "claude-opus-5-5")
 SEBUT_AI = re.compile(r"\b(ai|a\.i\.|bot|chatgpt|claude|gpt|openai|anthropic|kecerdasan buatan|robot)\b", re.I)
 MAKS_KARAKTER = 300
 
@@ -64,12 +64,10 @@ def _minta(komentar, umpan_balik=None):
            + json.dumps(komentar, ensure_ascii=False, indent=1))
     if umpan_balik:
         isi += "\n\nTulis ulang balasan untuk komentar di atas. Masalah versi sebelumnya:\n" + umpan_balik
-    client = anthropic.Anthropic()
-    resp = client.beta.messages.create(
-        model=MODEL,
+    from .claude import buat
+    resp = buat(
+        anthropic.Anthropic(),
         max_tokens=16000,
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
         output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SKEMA}},
         system=_sistem(),
         messages=[{"role": "user", "content": isi}],

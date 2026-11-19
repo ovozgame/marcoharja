@@ -11,7 +11,6 @@ from datetime import timedelta
 from . import posting as ps
 from .dasar import AKAR, dari_iso, log, sekarang
 
-MODEL = os.environ.get("MARCO_MODEL", "claude-opus-5-5")
 SLOT = (7, 12, 19)
 SARAN_JENIS = {7: "berita atau hitung", 12: "jelaskan, apresiasi, atau tanya", 19: "berita atau hitung"}
 
@@ -93,31 +92,28 @@ def _ambil_json(konten):
         return None
 
 
-def tulis_dan_terbitkan(paksa=False):
-    """Tulis 1 post kalau slot ini belum terisi. Mengembalikan item antrian, atau None kalau dilewati."""
+def tulis_dan_terbitkan(paksa=False, kering=False):
+    """Tulis 1 post kalau slot ini belum terisi. Mengembalikan item antrian, atau None kalau dilewati.
+    kering=True: tulis & periksa saja, kembalikan JSON post tanpa menerbitkan (untuk uji)."""
     if not os.environ.get("ANTHROPIC_API_KEY"):
         log.info("ANTHROPIC_API_KEY belum diisi; penulis cadangan cloud dilewati.")
         return None
-    jam = slot_sekarang()
-    if jam is None or (not paksa and slot_sudah_terisi()):
+    jam = slot_sekarang() or SLOT[-1]
+    if not paksa and (slot_sekarang() is None or slot_sudah_terisi()):
         log.info("Slot konten sudah terisi (laptop) atau belum waktunya; penulis cadangan dilewati.")
         return None
 
     import anthropic  # hanya dipasang di cloud (cloud/requirements.txt)
 
+    from .claude import alat_web, buat
     client = anthropic.Anthropic()
-    tools = [{"type": "web_search_20260209", "name": "web_search", "max_uses": 8},
-             {"type": "web_fetch_20260209", "name": "web_fetch", "max_uses": 10}]
+    tools = alat_web()
     messages = [{"role": "user", "content": _pesan_awal(jam)}]
     for percobaan in range(3):
         resp = None
         for _ in range(8):  # server tool bisa berhenti di tengah (pause_turn); lanjutkan
-            resp = client.beta.messages.create(
-                model=MODEL, max_tokens=16000,
-                betas=["server-side-fallback-2026-07-01"], fallbacks="default",
-                output_config={"effort": "high"},
-                system=_sistem(), tools=tools, messages=messages,
-            )
+            resp = buat(client, max_tokens=16000, output_config={"effort": "high"},
+                        system=_sistem(), tools=tools, messages=messages)
             if resp.stop_reason == "pause_turn":
                 messages.append({"role": "assistant", "content": resp.content})
                 continue
@@ -130,6 +126,8 @@ def tulis_dan_terbitkan(paksa=False):
         masalah = ["jawaban bukan satu objek JSON"] if not isinstance(d, dict) else ps.periksa(d, otomatis=True)
         if isinstance(d, dict) and not masalah:
             d.pop("jadwal", None)
+            if kering:
+                return d
             tid = d.pop("titipan_id", None)
             item = ps.tambah_konten_otomatis(d)
             if tid:

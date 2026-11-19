@@ -28,7 +28,7 @@ jobs:
       MARCO_DI_CLOUD: "1"
       MARCO_KUNCI: ${{ secrets.MARCO_KUNCI }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      MARCO_MODEL: ${{ vars.MARCO_MODEL || 'claude-opus-5-5' }}
+      MARCO_MODEL: ${{ vars.MARCO_MODEL || 'claude-haiku-5-5' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

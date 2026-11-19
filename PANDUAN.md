@@ -32,7 +32,8 @@ kuncinya ada di `rahasia\kunci-cloud.txt` dan di secret GitHub `MARCO_KUNCI`.
 2. Simpan kuncinya ke file `D:\clawd\marcoharja\rahasia\anthropic.txt` (folder ini tidak ikut GitHub),
    lalu bilang ke Claude "pasang kunci anthropic" — atau isi sendiri di GitHub: repo **ovozgame/marcoharja** →
    Settings → Secrets and variables → Actions → *New repository secret* → nama `ANTHROPIC_API_KEY`.
-3. Model: Claude Opus 5.5 (bisa diganti lewat secret/variabel `MARCO_MODEL`). Biaya hanya saat ada komentar.
+3. Model: **Claude Haiku 5.5** (murah; bisa diganti lewat variabel repo `MARCO_MODEL`, mis. `claude-sonnet-5-5`).
+   Biaya hanya saat ada komentar atau saat penulis cadangan bekerja.
 
 ## 1. Menyiapkan akun (sekali saja, ±20 menit)
 

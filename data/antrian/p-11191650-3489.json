@@ -1,0 +1,54 @@
+{
+  "id": "p-11191650-3489",
+  "dibuat": "2026-11-19T16:50:27+07:00",
+  "asal": "otomatis",
+  "jenis": "hitung",
+  "status": "terjadwal",
+  "bagian": [
+    "APBN 2026 nyiapin Rp599,44 triliun buat bayar bunga utang.\nbunganya aja, belum cicilan pokoknya.\nkalau dibagi per hari, sekitar Rp1,6 triliun sehari.",
+    "biar kebayang, anggaran kesehatan di APBN yang sama Rp244 triliun.\njadi yang kita bayar buat bunga hampir 2,5 kali lipat anggaran kesehatan.\ndibagi rata ke 284,67 juta penduduk, sekitar Rp2,1 juta per orang setahun. cuma buat bunga.",
+    "dan di nota keuangan 2027, bunga utang diusulkan naik lagi jadi Rp650,3 triliun.\nsaya gak anti utang. negara wajar berutang buat sekolah, jalan, rumah sakit.\ntapi kalau bunganya udah segede ini, tiap utang baru harus jelas dipakai buat apa dan hasilnya bisa dicek publik. kalau manfaatnya gak jelas, jangan ditambah."
+  ],
+  "link": "https://www.detik.com/bali/bisnis/d-8067904/pemerintah-bakal-bayar-bunga-utang-negara-nyaris-rp-600-triliun-pada-2026",
+  "topik": "Utang",
+  "label_ai": false,
+  "sumber": [
+    {
+      "judul": "Kemenkeu Jaga Belanja Bunga Utang 2026 Tak Melebar dari Rp 599,44 Triliun",
+      "url": "https://investortrust.id/macro/100822/kemenkeu-jaga-belanja-bunga-utang-2026-tak-melebar-dari-rp-599-44-triliun",
+      "media": "Investor Trust",
+      "tanggal": "2026-04-21"
+    },
+    {
+      "judul": "Pemerintah Bakal Bayar Bunga Utang Negara Nyaris Rp 600 Triliun pada 2026",
+      "url": "https://www.detik.com/bali/bisnis/d-8067904/pemerintah-bakal-bayar-bunga-utang-negara-nyaris-rp-600-triliun-pada-2026",
+      "media": "Detik",
+      "tanggal": "2025-08-19"
+    },
+    {
+      "judul": "UU APBN 2026 Diketok: Anggaran MBG Rp 335 T",
+      "url": "https://finance.detik.com/berita-ekonomi-bisnis/d-8125826/uu-apbn-2026-diketok-anggaran-mbg-rp-335-t",
+      "media": "Detik",
+      "tanggal": "2025-09-23"
+    },
+    {
+      "judul": "BPS Sebut Laju Pertumbuhan Penduduk Indonesia Melambat",
+      "url": "https://www.cnnindonesia.com/ekonomi/20260506141902-537-1355749/bps-sebut-laju-pertumbuhan-penduduk-indonesia-melambat",
+      "media": "CNN Indonesia",
+      "tanggal": "2026-05-06"
+    },
+    {
+      "judul": "Beban Bunga Utang 2027 Naik 11,6 Persen, Nilainya Tembus Rp650 Triliun",
+      "url": "https://news.ddtc.co.id/berita/nasional/1821754/beban-bunga-utang-2027-naik-116-persen-nilainya-tembus-rp650-triliun",
+      "media": "DDTCNews",
+      "tanggal": "2026-08-19"
+    }
+  ],
+  "jadwal": "2026-11-20T10:00:00+07:00",
+  "catatan": "Rp599,44 T = alokasi bunga utang APBN 2026 (Dirjen PPR Suminto, Investor Trust 21/4/2026; sama dengan Nota Keuangan RAPBN 2026 di Detik). Ini pagu, bukan realisasi. Hitungan: 599,44 T / 365 = Rp1,64 T per hari. Kesehatan APBN 2026 Rp244 T (Detik, UU APBN 2026 diketok 23/9/2025); 599,44/244 = 2,46 kali. Penduduk 284,67 juta = hasil SUPAS 2025 (BPS, Mei 2026); 599,44 T / 284,67 juta = Rp2,11 juta per orang. Rp650,3 T = usulan di Nota Keuangan RAPBN 2027 (DDTC); APBN 2027 sudah disahkan 29/9/2026 tapi angka final bunga utang belum saya temukan, makanya ditulis 'diusulkan'.",
+  "post_ids": [],
+  "permalink": null,
+  "terbit": null,
+  "galat": null,
+  "percobaan": 0
+}

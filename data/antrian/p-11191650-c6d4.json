@@ -1,0 +1,48 @@
+{
+  "id": "p-11191650-c6d4",
+  "dibuat": "2026-11-19T16:50:27+07:00",
+  "asal": "otomatis",
+  "jenis": "jelaskan",
+  "status": "terjadwal",
+  "bagian": [
+    "banyak yang kaget, BPJS gratisnya (PBI) tiba-tiba nonaktif pas mau berobat.\njadi gini. status PBI sekarang ngikut data tunggal DTSEN. yang tercatat di luar desil 1 sampai 5 dianggap mampu, lalu dikeluarkan.",
+    "masalahnya, datanya belum rapi.\nawal 2026 Mensos sendiri bilang ada 54 juta lebih warga desil 1 sampai 5 yang belum dapat PBI. sebaliknya, 15 juta lebih yang tergolong mampu masih terdaftar.\nBPK juga nemuin bantuan iuran jaminan kesehatan di 57 pemda belum pakai data peserta yang valid.",
+    "kalau kena, masih ada jalan. yang dinonaktifkan paling lama 6 bulan bisa minta diaktifkan lagi lewat dinas sosial. kalau lagi butuh berobat, bawa surat keterangan butuh layanan kesehatan.\ntapi yang salah data itu negara, bukan orang sakitnya. jangan ada warga miskin yang ditolak berobat gara-gara salah input. layani dulu, verifikasi belakangan."
+  ],
+  "link": "https://regional.kompas.com/read/2026/10/29/135119478/pbi-bpjs-kesehatan-mendadak-nonaktif-ini-cara-cek-status-dan",
+  "topik": "BPJS",
+  "label_ai": false,
+  "sumber": [
+    {
+      "judul": "PBI BPJS Kesehatan Mendadak Nonaktif, Ini Cara Cek Status dan Reaktivasi",
+      "url": "https://regional.kompas.com/read/2026/10/29/135119478/pbi-bpjs-kesehatan-mendadak-nonaktif-ini-cara-cek-status-dan",
+      "media": "Kompas",
+      "tanggal": "2026-10-29"
+    },
+    {
+      "judul": "Mensos: 15 Juta Warga Mampu Tercatat sebagai Penerima PBI Jaminan Kesehatan",
+      "url": "https://nasional.kontan.co.id/news/mensos-15-juta-warga-mampu-tercatat-sebagai-penerima-pbi-jaminan-kesehatan",
+      "media": "Kontan",
+      "tanggal": "2026-02-09"
+    },
+    {
+      "judul": "Mensos Akui Kesalahan Data Buat 54 Juta Warga Miskin Belum Nikmati BPJS PBI JK",
+      "url": "https://investortrust.id/national/93980/mensos-akui-kesalahan-data-buat-54-juta-warga-miskin-belum-nikmati-bpjs-pbi-jk",
+      "media": "Investor Trust",
+      "tanggal": "2026-02-09"
+    },
+    {
+      "judul": "BPK Serahkan IHPS I 2026 kepada DPR, Ini Isu yang Disorot",
+      "url": "https://ekonomi.republika.co.id/berita/tmhs7z490/bpk-serahkan-ihps-i-2026-kepada-dpr-ini-isu-yang-disorot",
+      "media": "Republika",
+      "tanggal": "2026-10-06"
+    }
+  ],
+  "jadwal": "2026-11-24T10:00:00+07:00",
+  "catatan": "Penonaktifan berdasar pemutakhiran DTSEN, peserta di luar desil 1 sampai 5 tidak lagi memenuhi syarat; reaktivasi untuk yang dinonaktifkan paling lama 6 bulan lewat dinas sosial, untuk berobat bawa surat keterangan butuh layanan kesehatan; dasar Permensos 3/2026 (Kompas 29/10/2026, mengutip BPJS Kesehatan). Angka 54 juta lebih desil 1 sampai 5 belum PBI dan 15 juta lebih desil 6 sampai 10/non-desil masih PBI = ucapan Mensos Saifullah Yusuf di DPR 9/2/2026 (Kontan, Investor Trust), data pemutakhiran 2025. BPK IHPS I 2026: bantuan iuran jaminan kesehatan di 57 pemda belum berdasar data kepesertaan yang valid dan mutakhir (Republika 6/10/2026). Ada temuan BPK soal PIP (Rp535,46 miliar belum diaktivasi) tapi hanya ketemu di satu media (pojoksatu), jadi tidak dipakai.",
+  "post_ids": [],
+  "permalink": null,
+  "terbit": null,
+  "galat": null,
+  "percobaan": 0
+}

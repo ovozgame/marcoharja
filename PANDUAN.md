@@ -7,20 +7,17 @@ Semua lewat **Threads API resmi Meta** (bukan bot yang meniru klik), jadi aman d
 Tidak memakai LLM lokal Anda (Ollama/Voz.AI): tulisan dibuat oleh Claude.
 
 ```
- AKTIF 24 JAM, LAPTOP MATI PUN JALAN (GitHub Actions, repo privat ovozgame/marcoharja)
- tiap 3 jam (07:07 10:07 13:07 16:07 19:07 22:07 01:07 04:07)
-     -> terbitkan post terjadwal (stok harian 10:00), balas komentar (Claude Haiku), sembunyikan spam/SARA,
-        draf statement untuk utas titipan, perpanjang token 60 hari
- 07:40 12:40 16:40 19:40 21:40
-     -> penulis cadangan: kalau laptop tidak posting di slot itu, Claude riset isu yang lagi ramai lalu posting
- (yang memakai Claude butuh kunci Anthropic: secret ANTHROPIC_API_KEY)
+ AKTIF 24 JAM, LAPTOP MATI PUN JALAN (rutin cloud Claude, akun Lacos IT, lingkungan "Marcoharja")
+ tiap jam :10, jaga ±50 menit   "Marcoharja: balas komentar & statement"
+     -> terbitkan post terjadwal (stok 10:00), balas komentar dalam ±1-2 menit (cek tiap menit),
+        sembunyikan spam/SARA, draf statement untuk utas orang lain (titipan + hasil pencarian web)
+ 06 08 11 13 16 19 21 23 WIB     "Marcoharja: konten Threads" -> 1 post isu ramai per slot (13 & 21: polling)
+ Kelola: https://claude.ai/code/routines  (variabel MARCO_KUNCI ada di lingkungan Marcoharja)
 
- SAAT LAPTOP MENYALA
- 07:00 12:00 16:00 19:00 21:00   Tugas Claude "Marcoharja: konten" -> 1 post isu ramai per slot (16 & 21: polling)
- 08:30 10:30 ... 22:30 (2 jam)   Tugas Claude "Marcoharja: interaksi" -> balas komentar, draf statement utas titipan
- tiap 10 menit                   Tugas Windows \Marcoharja\Penjadwal -> sinkron GitHub; tiap 30 menit balas komentar
-                                 & draf statement pakai Haiku (kalau kunci ada di rahasianthropic.txt)
- kapan saja                      Panel-Marcoharja.bat (127.0.0.1:3220) -> ketik sendiri, polling, setujui, titip utas
+ DI LAPTOP (opsional)
+ tiap 10 menit                   Tugas Windows \Marcoharja\Penjadwal -> sinkron data dengan GitHub
+ kapan saja                      Panel-Marcoharja.bat (127.0.0.1:3220) -> ketik sendiri, polling, salin statement
+ (GitHub Actions & tugas Claude di laptop untuk Marco dimatikan supaya tidak dobel)
 ```
 
 Data (antrian, komentar yang sudah ditangani, titipan) disimpan satu file per item di `data\` dan ikut repo GitHub,

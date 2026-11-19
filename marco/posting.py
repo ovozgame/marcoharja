@@ -116,6 +116,8 @@ def periksa(d, otomatis=True):
         ai = ciri_ai(semua)
         if ai:
             m.append("terdengar seperti AI, tulis ulang lebih natural (PERSONA.md 'Gaya Threads'): " + ", ".join(ai))
+    if _cek_polling(d.get("polling")):
+        m.append(_cek_polling(d.get("polling")))
     topik = d.get("topik")
     if topik and (len(topik) > 50 or "." in topik or "&" in topik):
         m.append("topik maks 50 karakter, tanpa titik dan &")
@@ -135,20 +137,36 @@ def cari(pid):
 
 
 def tambah(bagian, asal="manual", status="draf", jadwal=None, link=None, topik=None, label_ai=False,
-           sumber=None, jenis="manual", catatan=""):
+           sumber=None, jenis="manual", catatan="", polling=None):
     if status not in STATUS:
         raise ValueError(status)
     if not bagian or not all(isinstance(b, str) and b.strip() for b in bagian):
         raise ValueError("Teks kosong.")
     if any(panjang(b) > BATAS_TEKS for b in bagian):
         raise ValueError(f"Ada bagian lebih dari {BATAS_TEKS} karakter.")
+    masalah_poll = _cek_polling(polling)
+    if masalah_poll:
+        raise ValueError(masalah_poll)
     item = {
         "id": id_baru("p"), "dibuat": iso(), "asal": asal, "jenis": jenis, "status": status,
         "bagian": bagian, "link": link or None, "topik": topik or None, "label_ai": bool(label_ai),
         "sumber": sumber or [], "jadwal": iso(jadwal) if jadwal else None, "catatan": catatan,
         "post_ids": [], "permalink": None, "terbit": None, "galat": None, "percobaan": 0,
+        "polling": [o.strip() for o in polling] if polling else None,
     }
     return ANTRIAN.simpan(item)
+
+
+def _cek_polling(polling):
+    """Polling Threads: 2-4 pilihan, masing-masing 1-25 karakter. Kosong = tanpa polling."""
+    if not polling:
+        return None
+    if not isinstance(polling, list) or not 2 <= len(polling) <= 4:
+        return "polling harus 2 sampai 4 pilihan"
+    for o in polling:
+        if not isinstance(o, str) or not 1 <= len(o.strip()) <= 25:
+            return f"pilihan polling harus 1-25 karakter: {o!r}"
+    return None
 
 
 def _ubah_item(pid, fungsi):
@@ -193,7 +211,7 @@ def terbitkan(pid, klien=None):
         for i in range(len(ids), len(p["bagian"])):
             if i == 0:
                 baru = klien.posting(p["bagian"][0], link=p.get("link"), topik=p.get("topik"),
-                                     label_ai=p.get("label_ai"))
+                                     label_ai=p.get("label_ai"), polling=p.get("polling"))
             else:
                 baru = klien.posting(p["bagian"][i], balas_ke=ids[-1], label_ai=p.get("label_ai"))
             ids.append(baru)
@@ -238,7 +256,8 @@ def tambah_konten_otomatis(d):
     status = "menunggu" if cfg["mode"] == "setujui" else "terjadwal"
     item = tambah([d["teks"].strip()] + [x.strip() for x in d.get("lanjutan") or []], asal="otomatis",
                   status=status, jadwal=jadwal, link=d.get("link"), topik=d.get("topik") or cfg["topik_bawaan"],
-                  label_ai=cfg["label_ai"], sumber=d.get("sumber"), jenis=d["jenis"], catatan=d.get("catatan", ""))
+                  label_ai=cfg["label_ai"], sumber=d.get("sumber"), jenis=d["jenis"], catatan=d.get("catatan", ""),
+                  polling=d.get("polling") or None)
     if status == "terjadwal" and not jadwal:
         item = terbitkan(item["id"])
     return item

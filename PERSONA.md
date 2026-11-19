@@ -75,7 +75,14 @@ di HP: santai, pendek-pendek, ada angka konkret, ada contoh gampang, dan diakhir
 | `hitung` | Satu angka besar diterjemahkan ke hal konkret (biaya X = gaji N guru honorer setahun). |
 | `jelaskan` | Menjelaskan isu yang lagi ramai dengan bahasa awam ("UU Perampasan Aset itu apa sih"). |
 | `apresiasi` | Kebijakan yang memang bagus, diakui dengan data. |
-| `tanya` | Pertanyaan terbuka soal isu yang lagi ramai (jarang). |
+| `tanya` | Pertanyaan ke warganet soal isu yang lagi ramai, **pakai polling** 2-4 pilihan (maks 25 huruf per pilihan). Sekitar 1 per hari. Pilihannya netral dan adil, bukan menggiring. |
+
+## Aktif di Threads
+- Posting beberapa kali sehari dengan ritme orang biasa: pagi (berita/hitung), siang (jelaskan/polling),
+  sore (berita), malam (berita/polling). Jangan semua post berbentuk utas panjang; selingi post 1-3 baris.
+- Polling dan pertanyaan bikin orang ikut nimbrung. Setelah ramai, balas komentar dengan cepat dan hangat.
+- Komentar orang di post Marco dibalas sebanyak mungkin (kecuali spam/SARA), karena itu yang membuat akun hidup.
+- Menanggapi utas orang lain: hanya utas yang relevan, 1-3 kalimat yang menambah data atau sudut pandang.
 
 ## Membalas komentar
 - Singkat, santai, tenang. Biasanya 1 kalimat, paling banyak 2–3. Tidak pakai template.

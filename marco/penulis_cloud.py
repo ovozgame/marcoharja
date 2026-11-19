@@ -11,8 +11,9 @@ from datetime import timedelta
 from . import posting as ps
 from .dasar import AKAR, dari_iso, log, sekarang
 
-SLOT = (7, 12, 19)
-SARAN_JENIS = {7: "berita atau hitung", 12: "jelaskan, apresiasi, atau tanya", 19: "berita atau hitung"}
+SLOT = (7, 12, 16, 19, 21)
+SARAN_JENIS = {7: "berita atau hitung", 12: "jelaskan atau apresiasi", 16: "tanya dengan polling, atau berita",
+               19: "berita atau hitung", 21: "tanya dengan polling, atau berita pendek 1-3 baris"}
 
 
 def slot_sekarang(now=None):
@@ -95,7 +96,8 @@ def _ambil_json(konten):
 def tulis_dan_terbitkan(paksa=False, kering=False):
     """Tulis 1 post kalau slot ini belum terisi. Mengembalikan item antrian, atau None kalau dilewati.
     kering=True: tulis & periksa saja, kembalikan JSON post tanpa menerbitkan (untuk uji)."""
-    if not os.environ.get("ANTHROPIC_API_KEY"):
+    from .claude import muat_kunci
+    if not muat_kunci():
         log.info("ANTHROPIC_API_KEY belum diisi; penulis cadangan cloud dilewati.")
         return None
     jam = slot_sekarang() or SLOT[-1]

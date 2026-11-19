@@ -32,6 +32,7 @@ File berisi satu objek JSON atau array objek:
 | `link` | tidak | Satu URL yang ditampilkan sebagai kartu pratinjau (biasanya sumber utama). |
 | `sumber` | ya* | Halaman yang benar-benar dibuka saat riset. *Boleh kosong hanya untuk `tanya`. |
 | `catatan` | tidak | Catatan verifikasi untuk pemilik akun (tidak diterbitkan). |
+| `polling` | tidak | Daftar 2-4 pilihan polling, masing-masing 1-25 karakter. Hanya di bagian pertama. Kalau ada polling, kartu `link` tidak dipasang (aturan Threads). Cocok untuk `tanya`, sesekali `berita`. |
 | `jadwal` | tidak | Waktu WIB `YYYY-MM-DD HH:MM`. Kosong = terbit sekarang (mode langsung). |
 
 Sistem juga menolak teks yang terdengar seperti AI: tanda pisah panjang (— –), frasa template

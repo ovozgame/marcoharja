@@ -105,8 +105,9 @@ def jalankan(klien=None):
     if not cfg["otomatis"]:
         log.info("Balas otomatis dimatikan di pengaturan.")
         return ringkas
-    if not os.environ.get("ANTHROPIC_API_KEY"):
-        log.info("ANTHROPIC_API_KEY belum diisi; balas otomatis di cloud dilewati.")
+    from .claude import muat_kunci
+    if not muat_kunci():
+        log.info("ANTHROPIC_API_KEY belum diisi; balas otomatis dilewati.")
         return ringkas
     klien = klien or Threads()
     komentar = ia.komentar_baru(klien=klien)[: cfg["maks_per_putaran"]]

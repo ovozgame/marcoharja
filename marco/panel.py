@@ -50,7 +50,8 @@ def _tulis(d):
     jadwal = baca_jadwal(d.get("jadwal")) if aksi == "jadwal" else None
     if aksi == "jadwal" and not jadwal:
         raise ValueError("Isi waktu jadwal.")
-    p = ps.tambah(ps.pecah(teks), asal="manual", status="draf" if aksi == "draf" else "terjadwal",
+    polling = [o.strip() for o in (d.get("polling") or "").splitlines() if o.strip()] or None
+    p = ps.tambah(ps.pecah(teks), asal="manual", status="draf" if aksi == "draf" else "terjadwal", polling=polling,
                   jadwal=jadwal, link=(d.get("link") or "").strip() or None,
                   topik=(d.get("topik") or "").strip() or None, label_ai=False)
     if aksi == "terbit":

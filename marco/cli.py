@@ -326,6 +326,8 @@ def cmd_jalan(a):
     t = api.token()
     if not t:
         return 0
+    if not sinkron.di_cloud():
+        _interaksi_cepat_laptop()
     laptop_penerbit = pengaturan().get("penerbit_terjadwal", "laptop") == "laptop"
     if not (laptop_penerbit or a.paksa or sinkron.di_cloud()):
         return 0
@@ -338,6 +340,30 @@ def cmd_jalan(a):
     for p in ps.jalankan_jatuh_tempo():
         log.info(f"Penjadwal: {p['id']} -> {p['status']}")
     return 0
+
+
+def _interaksi_cepat_laptop(jeda_menit=30):
+    """Saat laptop menyala: tiap ~30 menit balas komentar & draf statement utas titipan pakai Claude Haiku
+    (hanya kalau kunci Anthropic ada di rahasia/anthropic.txt). Cloud menangani saat laptop mati."""
+    import time
+    from .claude import muat_kunci
+    from .dasar import D_KERJA
+    tanda = D_KERJA / ".interaksi-terakhir"
+    try:
+        if time.time() - tanda.stat().st_mtime < jeda_menit * 60:
+            return
+    except FileNotFoundError:
+        pass
+    if not muat_kunci():
+        return
+    D_KERJA.mkdir(exist_ok=True)
+    tanda.write_text(str(time.time()), encoding="utf-8")
+    from . import balas_otomatis, tanggapan_otomatis
+    for nama, f in (("balas", balas_otomatis.jalankan), ("tanggapan", tanggapan_otomatis.jalankan)):
+        try:
+            log.info(f"Laptop {nama}: {f()}")
+        except Exception as e:  # jangan hentikan penjadwal
+            log.error(f"Laptop {nama} gagal: {type(e).__name__}: {e}")
 
 
 def cmd_cloud(a):
@@ -360,9 +386,13 @@ def cmd_cloud(a):
             _cetak(f"penulis cadangan: {p['id'] + ' ' + p['status'] if p else 'dilewati'}")
         except Exception as e:  # jangan sampai balasan komentar ikut gagal
             log.error(f"Penulis cadangan gagal: {type(e).__name__}: {e}")
-    from . import balas_otomatis
+    from . import balas_otomatis, tanggapan_otomatis
     hasil = balas_otomatis.jalankan()
     _cetak(f"balas otomatis: {hasil}")
+    try:
+        _cetak(f"tanggapan utas: {tanggapan_otomatis.jalankan()}")
+    except Exception as e:
+        log.error(f"Tanggapan utas gagal: {type(e).__name__}: {e}")
     if sinkron.tutup_token():
         _cetak("token diperbarui")
     return 0

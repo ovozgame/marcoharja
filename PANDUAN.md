@@ -9,18 +9,18 @@ Tidak memakai LLM lokal Anda (Ollama/Voz.AI): tulisan dibuat oleh Claude.
 ```
  AKTIF 24 JAM, LAPTOP MATI PUN JALAN (GitHub Actions, repo privat ovozgame/marcoharja)
  tiap 3 jam (07:07 10:07 13:07 16:07 19:07 22:07 01:07 04:07)
-                                  -> terbitkan post terjadwal (stok harian 10:00), balas komentar pakai Claude,
-                                     sembunyikan spam/SARA, perpanjang token 60 hari
- 07:40 12:40 19:40               -> penulis cadangan: kalau laptop tidak posting di slot 07/12/19, Claude di cloud
-                                     riset isu yang lagi ramai (web search) dan menulis 1 post
- (balasan & penulis cadangan butuh secret ANTHROPIC_API_KEY)
+     -> terbitkan post terjadwal (stok harian 10:00), balas komentar (Claude Haiku), sembunyikan spam/SARA,
+        draf statement untuk utas titipan, perpanjang token 60 hari
+ 07:40 12:40 16:40 19:40 21:40
+     -> penulis cadangan: kalau laptop tidak posting di slot itu, Claude riset isu yang lagi ramai lalu posting
+ (yang memakai Claude butuh kunci Anthropic: secret ANTHROPIC_API_KEY)
 
- SAAT LAPTOP & APLIKASI CLAUDE MENYALA
- 07:00 12:00 19:00   Tugas Claude "Marcoharja: konten"      -> cari isu politik yang lagi ramai, cek fakta, tulis 1 post
- 09:30 12:30 15:30   Tugas Claude "Marcoharja: interaksi"   -> balas komentar, draf statement untuk utas titipan
- 18:30 21:30
- tiap 10 menit       Tugas Windows \Marcoharja\Penjadwal    -> sinkron data laptop <-> GitHub (git pull/push)
- kapan saja          Panel-Marcoharja.bat (127.0.0.1:3220)  -> ketik sendiri, setujui, balas manual, titip topik/utas
+ SAAT LAPTOP MENYALA
+ 07:00 12:00 16:00 19:00 21:00   Tugas Claude "Marcoharja: konten" -> 1 post isu ramai per slot (16 & 21: polling)
+ 08:30 10:30 ... 22:30 (2 jam)   Tugas Claude "Marcoharja: interaksi" -> balas komentar, draf statement utas titipan
+ tiap 10 menit                   Tugas Windows \Marcoharja\Penjadwal -> sinkron GitHub; tiap 30 menit balas komentar
+                                 & draf statement pakai Haiku (kalau kunci ada di rahasianthropic.txt)
+ kapan saja                      Panel-Marcoharja.bat (127.0.0.1:3220) -> ketik sendiri, polling, setujui, titip utas
 ```
 
 Data (antrian, komentar yang sudah ditangani, titipan) disimpan satu file per item di `data\` dan ikut repo GitHub,

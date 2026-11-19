@@ -244,12 +244,13 @@ class Threads:
         return (h.get("data") or [{}])[0]
 
     # -- menerbitkan --
-    def buat_kontainer(self, teks, balas_ke=None, link=None, topik=None, label_ai=False, kutip=None):
+    def buat_kontainer(self, teks, balas_ke=None, link=None, topik=None, label_ai=False, kutip=None, polling=None):
         if panjang(teks) > BATAS_TEKS:
             raise GalatAPI(f"Teks {panjang(teks)} karakter, batas Threads {BATAS_TEKS}.")
+        poll = {f"option_{h}": o for h, o in zip("abcd", polling)} if polling else None
         h = self._post(f"{self.uid}/threads", media_type="TEXT", text=teks, reply_to_id=balas_ke,
-                       link_attachment=link, topic_tag=topik, quote_post_id=kutip,
-                       is_made_with_ai=True if label_ai else None)
+                       link_attachment=None if poll else link, topic_tag=topik, quote_post_id=kutip,
+                       poll_attachment=poll, is_made_with_ai=True if label_ai else None)
         return h["id"]
 
     def tunggu_kontainer(self, cid, batas_detik=90):

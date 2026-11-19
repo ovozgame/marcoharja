@@ -105,6 +105,7 @@ code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:13px}
       <div><label for="topik">Topik (opsional, tanpa #)</label><input id="topik" placeholder="Politik"></div>
     </div>
     <div class="baris">
+      <div><label for="polling">Polling (opsional: 2-4 pilihan, satu per baris, maks 25 huruf)</label><textarea id="polling" style="min-height:60px" placeholder="Setuju&#10;Tidak setuju&#10;Belum tahu"></textarea></div>
       <div><label for="jadwal">Waktu jadwal (kalau mau dijadwalkan)</label><input id="jadwal" type="datetime-local"></div>
     </div>
     <div class="tombol">
@@ -293,10 +294,10 @@ $("#teks").oninput = () => {
   }, 350);
 };
 function dataTulis(aksiNya){
-  return {teks:$("#teks").value, link:$("#link").value, topik:$("#topik").value, aksi:aksiNya,
+  return {teks:$("#teks").value, link:$("#link").value, topik:$("#topik").value, aksi:aksiNya, polling:$("#polling").value,
           jadwal: $("#jadwal").value ? $("#jadwal").value.replace("T", " ") : ""};
 }
-function bersihTulis(){ $("#teks").value = ""; $("#link").value = ""; $("#jadwal").value = ""; $("#teks").oninput(); }
+function bersihTulis(){ $("#teks").value = ""; $("#link").value = ""; $("#jadwal").value = ""; $("#polling").value = ""; $("#teks").oninput(); }
 $("#b-terbit").onclick = e => { if (!confirm("Terbitkan sekarang ke Threads?")) return;
   aksi(e.target, () => api("/api/tulis", dataTulis("terbit")).then(p => { bersihTulis(); muatStatus(false); return p; }),
        p => p.status === "terbit" ? "Terbit di Threads ✓" : "Status: " + p.status + (p.galat ? " — " + p.galat : "")); };
@@ -333,6 +334,7 @@ function kartuPost(p){
       <span>${p.terbit ? "terbit " + waktu(p.terbit) : p.jadwal ? "jadwal " + waktu(p.jadwal) : "dibuat " + waktu(p.dibuat)}</span>
       ${p.permalink ? `<a href="${amanUrl(p.permalink)}" target="_blank" rel="noopener">buka di Threads ↗</a>` : ""}</div>
     <div class="isi">${p.bagian.map(b => `<div class="bagian"><span class="n ${panjangThreads(b) > 500 ? "lebih" : ""}">${panjangThreads(b)}</span>${esc(b)}</div>`).join("")}</div>
+    ${p.polling ? `<div class="meta">Polling: ${p.polling.map(o => `<span class="chip biru">${esc(o)}</span>`).join("")}</div>` : ""}
     ${p.link ? `<div class="kecil">Link: <a href="${amanUrl(p.link)}" target="_blank" rel="noopener">${esc(p.link)}</a></div>` : ""}
     ${sumber ? `<div class="kecil">Sumber: ${sumber}</div>` : ""}
     ${p.catatan ? `<div class="kecil">Catatan: ${esc(p.catatan)}</div>` : ""}

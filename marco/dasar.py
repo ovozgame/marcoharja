@@ -36,7 +36,7 @@ BAWAAN = {
         # label resmi Threads "dibuat dengan AI" (dimatikan atas permintaan pemilik akun)
         "label_ai": False,
         "topik_bawaan": "Politik",
-        "maks_otomatis_per_hari": 5,
+        "maks_otomatis_per_hari": 7,
     },
     "balasan": {
         "otomatis": True,

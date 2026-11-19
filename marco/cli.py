@@ -350,8 +350,16 @@ def cmd_cloud(a):
     except GalatAPI as e:
         log.error(f"Token cloud bermasalah: {e}")
         return 1
+    konten = a.konten
     a.paksa = True
     cmd_jalan(a)
+    if konten:
+        from . import penulis_cloud
+        try:
+            p = penulis_cloud.tulis_dan_terbitkan()
+            _cetak(f"penulis cadangan: {p['id'] + ' ' + p['status'] if p else 'dilewati'}")
+        except Exception as e:  # jangan sampai balasan komentar ikut gagal
+            log.error(f"Penulis cadangan gagal: {type(e).__name__}: {e}")
     from . import balas_otomatis
     hasil = balas_otomatis.jalankan()
     _cetak(f"balas otomatis: {hasil}")
@@ -448,7 +456,7 @@ def main(argv=None):
     s("tanggapan-setujui", cmd_tanggapan_setujui, (["id"], {}), (["--teks"], {}))
     s("tanggapan-tolak", cmd_tanggapan_tolak, (["id"], {}))
     s("jalan", cmd_jalan, (["--paksa"], {"action": "store_true"}))
-    s("cloud", cmd_cloud)
+    s("cloud", cmd_cloud, (["--konten"], {"action": "store_true"}))
     s("balas-otomatis", cmd_balas_otomatis)
     s("kunci-cloud", cmd_kunci_cloud, (["--baru"], {"action": "store_true"}))
     s("jadwal", cmd_jadwal, (["aksi"], {"choices": ["pasang", "hapus", "info"]}),

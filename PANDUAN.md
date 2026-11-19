@@ -7,10 +7,13 @@ Semua lewat **Threads API resmi Meta** (bukan bot yang meniru klik), jadi aman d
 Tidak memakai LLM lokal Anda (Ollama/Voz.AI): tulisan dibuat oleh Claude.
 
 ```
- LAPTOP MATI PUN JALAN (GitHub Actions, repo privat ovozgame/marcoharja)
- 07:07 09:07 ... 23:07 tiap 2 jam -> terbitkan post terjadwal (mis. stok 09:00 harian),
-                                     balas komentar pakai Claude (butuh secret ANTHROPIC_API_KEY),
+ AKTIF 24 JAM, LAPTOP MATI PUN JALAN (GitHub Actions, repo privat ovozgame/marcoharja)
+ tiap 3 jam (07:07 10:07 13:07 16:07 19:07 22:07 01:07 04:07)
+                                  -> terbitkan post terjadwal (stok harian 10:00), balas komentar pakai Claude,
                                      sembunyikan spam/SARA, perpanjang token 60 hari
+ 07:40 12:40 19:40               -> penulis cadangan: kalau laptop tidak posting di slot 07/12/19, Claude di cloud
+                                     riset isu yang lagi ramai (web search) dan menulis 1 post
+ (balasan & penulis cadangan butuh secret ANTHROPIC_API_KEY)
 
  SAAT LAPTOP & APLIKASI CLAUDE MENYALA
  07:00 12:00 19:00   Tugas Claude "Marcoharja: konten"      -> cari isu politik yang lagi ramai, cek fakta, tulis 1 post

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+rahasia/
+log/
+kerja/
+data/.*.kunci
+data/**/*.tmp
+*.tmp
+*.rusak-*.json

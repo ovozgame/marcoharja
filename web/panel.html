@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Marcoharja</title>
+<link rel="icon" href="/foto-profil.png">
+<style>
+:root{
+  --bg:#f6f5f2; --kartu:#ffffff; --teks:#16181d; --redup:#626873; --garis:#e3e1dc;
+  --aksen:#b3261e; --aksen-lembut:#fbe9e7; --hijau:#1d7a46; --hijau-lembut:#e5f4ea;
+  --kuning:#8a5a00; --kuning-lembut:#fff3d6; --biru:#1f5fa8; --biru-lembut:#e6eefa;
+  --bayang:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#111317; --kartu:#1a1d23; --teks:#eceef2; --redup:#9aa1ad; --garis:#2c3038;
+    --aksen:#ff6b5e; --aksen-lembut:#3a1f1d; --hijau:#5fd08f; --hijau-lembut:#173024;
+    --kuning:#f2c063; --kuning-lembut:#3a2f17; --biru:#7fb0ff; --biru-lembut:#1a2740;
+    --bayang:none;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--teks);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--kartu);border-bottom:1px solid var(--garis)}
+.atas{max-width:980px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.atas img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--garis)}
+.atas h1{font-size:17px;margin:0}
+.atas .sub{font-size:13px;color:var(--redup)}
+.chips{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav{max-width:980px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;background:none;color:var(--redup);padding:10px 12px;font:inherit;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+nav button.aktif{color:var(--teks);border-bottom-color:var(--aksen)}
+nav .jml[hidden]{display:none}
+nav .jml{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--aksen);color:#fff;font-size:11px;line-height:18px;text-align:center}
+main{max-width:980px;margin:0 auto;padding:16px}
+section{display:none} section.aktif{display:block}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:12px;padding:16px;margin-bottom:14px;box-shadow:var(--bayang)}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:14px;margin:18px 0 8px;color:var(--redup);text-transform:uppercase;letter-spacing:.04em}
+textarea,input,select{width:100%;font:inherit;color:var(--teks);background:var(--bg);border:1px solid var(--garis);border-radius:8px;padding:9px 11px}
+textarea{min-height:150px;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--biru);outline-offset:-1px}
+label{display:block;font-size:13px;color:var(--redup);margin:10px 0 4px}
+.baris{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.baris>*{flex:1 1 200px}
+.tombol{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+button.b{font:inherit;font-weight:600;border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid var(--garis);background:var(--kartu);color:var(--teks)}
+button.b:hover{border-color:var(--redup)}
+button.utama{background:var(--teks);color:var(--kartu);border-color:var(--teks)}
+button.bahaya{color:var(--aksen)}
+button.b:disabled{opacity:.5;cursor:wait}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--bg);border:1px solid var(--garis);color:var(--redup);white-space:nowrap}
+.chip.hijau{background:var(--hijau-lembut);color:var(--hijau);border-color:transparent}
+.chip.merah{background:var(--aksen-lembut);color:var(--aksen);border-color:transparent}
+.chip.kuning{background:var(--kuning-lembut);color:var(--kuning);border-color:transparent}
+.chip.biru{background:var(--biru-lembut);color:var(--biru);border-color:transparent}
+.bagian{white-space:pre-wrap;word-wrap:break-word;background:var(--bg);border-radius:8px;padding:10px 12px;margin:8px 0;border-left:3px solid var(--garis)}
+.bagian .n{float:right;font-size:12px;color:var(--redup)}
+.bagian .n.lebih{color:var(--aksen);font-weight:700}
+.meta{font-size:13px;color:var(--redup);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.meta a{color:var(--biru)}
+.kecil{font-size:13px;color:var(--redup)}
+.kutip{font-size:13px;color:var(--redup);border-left:3px solid var(--garis);padding-left:10px;margin:6px 0;white-space:pre-wrap}
+.kosong{color:var(--redup);text-align:center;padding:26px 10px}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.filter button{font:inherit;font-size:13px;border:1px solid var(--garis);background:var(--kartu);color:var(--redup);border-radius:999px;padding:4px 12px;cursor:pointer}
+.filter button.aktif{background:var(--teks);color:var(--kartu);border-color:var(--teks)}
+.saklar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--garis)}
+.saklar:last-child{border-bottom:0}
+.saklar select{width:auto}
+#pesan{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--teks);color:var(--kartu);padding:10px 16px;border-radius:10px;font-weight:600;display:none;max-width:90vw;z-index:9}
+#pesan.galat{background:var(--aksen);color:#fff}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.dua{grid-template-columns:1fr}.chips{display:none}}
+ol.langkah{padding-left:20px;margin:6px 0} ol.langkah li{margin:4px 0}
+code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div class="atas">
+    <img src="/foto-profil.png" alt="" onerror="this.style.visibility='hidden'">
+    <div><h1>Marcoharja</h1><div class="sub" id="subjudul">memuat…</div></div>
+    <div class="chips" id="chips"></div>
+  </div>
+  <nav id="nav">
+    <button data-t="tulis" class="aktif">Tulis</button>
+    <button data-t="antrian">Antrian<span class="jml" id="jml-antrian" hidden></span></button>
+    <button data-t="komentar">Komentar</button>
+    <button data-t="tanggapan">Tanggapan utas<span class="jml" id="jml-tanggapan" hidden></span></button>
+    <button data-t="akun">Akun &amp; pengaturan</button>
+  </nav>
+</header>
+<main>
+
+<section id="tulis" class="aktif">
+  <div class="kartu">
+    <h2>Tulis sendiri</h2>
+    <textarea id="teks" placeholder="Apa yang mau disampaikan Marcoharja hari ini? Lebih dari 500 karakter otomatis dipecah jadi utas (1/2, 2/2)…"></textarea>
+    <div class="meta" style="margin-top:6px"><span id="hitung">0 / 500</span><span id="info-pecah"></span></div>
+    <div id="pratinjau"></div>
+    <div class="baris">
+      <div><label for="link">Link sumber (opsional, tampil sebagai pratinjau)</label><input id="link" placeholder="https://…"></div>
+      <div><label for="topik">Topik (opsional, tanpa #)</label><input id="topik" placeholder="Politik"></div>
+    </div>
+    <div class="baris">
+      <div><label for="jadwal">Waktu jadwal (kalau mau dijadwalkan)</label><input id="jadwal" type="datetime-local"></div>
+    </div>
+    <div class="tombol">
+      <button class="b utama" id="b-terbit">Terbitkan sekarang</button>
+      <button class="b" id="b-jadwal">Jadwalkan</button>
+      <button class="b" id="b-draf">Simpan draf</button>
+    </div>
+  </div>
+  <div class="kartu">
+    <h2>Titip topik untuk konten otomatis</h2>
+    <p class="kecil" style="margin-top:0">Topik di sini dipakai lebih dulu saat Claude menulis konten berikutnya (riset berita &amp; sumber tetap dicek).</p>
+    <div class="baris"><div><input id="titip-topik" placeholder="mis. anggaran perjalanan dinas pemda 2026"></div>
+      <div style="flex:0 0 auto"><button class="b" id="b-titip">Titipkan</button></div></div>
+    <div id="daftar-titipan" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<section id="antrian">
+  <div class="filter" id="filter-antrian"></div>
+  <div id="daftar-antrian"></div>
+</section>
+
+<section id="komentar">
+  <div class="kartu">
+    <div class="baris"><div><h2 style="margin:0">Komentar belum dibalas</h2>
+      <div class="kecil">Balasan otomatis berjalan lewat tugas terjadwal Claude. Di sini Anda bisa membalas sendiri lebih cepat.</div></div>
+      <div style="flex:0 0 auto"><button class="b" id="b-muat-komentar">Muat dari Threads</button></div></div>
+    <div id="daftar-komentar"><div class="kosong">Tekan "Muat dari Threads".</div></div>
+  </div>
+  <h3>Riwayat interaksi</h3>
+  <div id="daftar-interaksi"></div>
+</section>
+
+<section id="tanggapan">
+  <div class="kartu">
+    <h2>Titip utas untuk ditanggapi</h2>
+    <p class="kecil" style="margin-top:0">Lihat utas politik yang ramai? Salin link-nya (Bagikan → Salin link) dan tempel di sini, boleh banyak sekaligus. Claude membaca utasnya dan menulis draf statement Marco pada putaran berikutnya; Anda setujui di sini.</p>
+    <label for="u-url">Link utas (satu per baris)</label><textarea id="u-url" style="min-height:90px" placeholder="https://www.threads.com/@akun/post/…&#10;https://www.threads.com/@akun2/post/…"></textarea>
+    <label for="u-teks">Isi utas (opsional, hanya untuk satu link)</label><textarea id="u-teks" style="min-height:60px"></textarea>
+    <label for="u-catatan">Catatan untuk Claude (opsional)</label><input id="u-catatan" placeholder="mis. tekankan data anggaran 2025">
+    <div class="tombol"><button class="b utama" id="b-titip-utas">Titipkan utas</button></div>
+  </div>
+  <div class="filter" id="filter-tanggapan"></div>
+  <div id="daftar-tanggapan"></div>
+</section>
+
+<section id="akun">
+  <div class="dua">
+    <div class="kartu">
+      <h2>Status</h2>
+      <div id="status-akun" class="kecil">memuat…</div>
+      <div class="tombol"><button class="b" id="b-segar">Periksa ulang</button></div>
+    </div>
+    <div class="kartu">
+      <h2>Pengaturan</h2>
+      <div class="saklar"><div>Konten otomatis<div class="kecil">langsung terbit, atau tunggu persetujuan di Antrian</div></div>
+        <select id="s-mode"><option value="langsung">Langsung terbit</option><option value="setujui">Tunggu persetujuan</option></select></div>
+      <div class="saklar"><div>Label "dibuat dengan AI"<div class="kecil">label resmi Threads pada konten otomatis</div></div>
+        <select id="s-label"><option value="true">Aktif</option><option value="false">Mati</option></select></div>
+      <div class="saklar"><div>Balas komentar otomatis</div>
+        <select id="s-balas"><option value="true">Aktif</option><option value="false">Mati</option></select></div>
+      <div class="saklar"><div>Balas otomatis jika di-mention</div>
+        <select id="s-sebutan"><option value="true">Aktif</option><option value="false">Mati</option></select></div>
+    </div>
+  </div>
+  <div class="kartu">
+    <h2>Hubungkan akun Threads</h2>
+    <ol class="langkah kecil">
+      <li>Buat aplikasi di developers.facebook.com dengan use case <b>Access the Threads API</b> (langkah lengkap di <code>PANDUAN.md</code>).</li>
+      <li>Isi App ID &amp; App Secret Threads di bawah, lalu tekan <b>Buka halaman izin</b>. Login sebagai akun Marcoharja dan tekan Izinkan.</li>
+      <li>Browser pindah ke alamat <code>https://localhost/?code=…</code> yang gagal dimuat — itu normal. Salin alamat lengkapnya ke kolom di bawah.</li>
+    </ol>
+    <div class="baris">
+      <div><label for="a-id">Threads App ID</label><input id="a-id" autocomplete="off"></div>
+      <div><label for="a-secret">Threads App Secret</label><input id="a-secret" type="password" autocomplete="off" placeholder="(kosongkan = pakai yang tersimpan)"></div>
+    </div>
+    <label for="a-redirect">Redirect URI (harus sama persis dengan di dasbor Meta)</label><input id="a-redirect" value="https://localhost/">
+    <div class="tombol"><button class="b" id="b-izin">Buka halaman izin</button></div>
+    <label for="a-alamat">Alamat setelah menekan Izinkan</label><input id="a-alamat" placeholder="https://localhost/?code=…#_">
+    <div class="tombol"><button class="b utama" id="b-hubung">Hubungkan</button></div>
+    <h3>Atau pakai token dari dasbor Meta</h3>
+    <div class="baris"><div><input id="a-token" type="password" placeholder="Token akses panjang (60 hari)" autocomplete="off"></div>
+      <div style="flex:0 0 auto"><button class="b" id="b-token">Simpan token</button></div></div>
+  </div>
+  <div class="kartu">
+    <h2>Profil Threads (diatur manual di aplikasi Threads)</h2>
+    <div class="baris" style="align-items:flex-start">
+      <div style="flex:0 0 140px"><img src="/foto-profil.png" alt="Foto profil Marcoharja" style="width:140px;height:140px;border-radius:50%;border:1px solid var(--garis)"><div class="kecil"><a href="/foto-profil.png" download="marcoharja.png">Unduh foto</a></div></div>
+      <div>
+        <label>Bio (salin ke Threads › Edit profil)</label>
+        <div class="bagian" id="bio">ngobrolin politik yang lagi ramai, pakai angka 🇮🇩
+tenang, tapi gak diam.
+kritik kebijakan, bukan orang. sumber selalu ada.</div>
+        <button class="b" id="b-salin-bio">Salin bio</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div id="pesan"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const amanUrl = u => /^https?:\/\//i.test(u || "") ? esc(u) : "#";
+let STATUS = null, ANTRIAN = [], TANGGAPAN = [], fAntrian = "perlu", fTanggapan = "aktif";
+
+async function api(jalur, data){
+  const opsi = data === undefined ? {} : {method:"POST", headers:{"Content-Type":"application/json","X-Marco":"1"}, body:JSON.stringify(data)};
+  const r = await fetch(jalur, opsi);
+  let j = null; try { j = await r.json(); } catch(e) {}
+  if (!r.ok) throw new Error((j && j.galat) || ("HTTP " + r.status));
+  return j;
+}
+function pesan(t, galat){
+  const p = $("#pesan"); p.textContent = t; p.className = galat ? "galat" : ""; p.style.display = "block";
+  clearTimeout(pesan.t); pesan.t = setTimeout(() => p.style.display = "none", galat ? 6000 : 3000);
+}
+async function aksi(tombol, fn, sukses){
+  if (tombol) tombol.disabled = true;
+  try { const h = await fn(); if (sukses) pesan(typeof sukses === "function" ? sukses(h) : sukses); return h; }
+  catch(e){ pesan(e.message, true); }
+  finally { if (tombol) tombol.disabled = false; }
+}
+const waktu = s => s ? new Date(s).toLocaleString("id-ID", {day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"}) : "";
+
+// ---------- navigasi ----------
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("aktif", x === b));
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("aktif", s.id === b.dataset.t));
+  if (b.dataset.t === "antrian") muatAntrian();
+  if (b.dataset.t === "komentar") muatInteraksi();
+  if (b.dataset.t === "tanggapan") muatTanggapan();
+  if (b.dataset.t === "akun") muatStatus(false);
+});
+
+// ---------- status ----------
+async function muatStatus(segar){
+  try { STATUS = await api("/api/status" + (segar ? "?segar=1" : "")); } catch(e){ $("#subjudul").textContent = e.message; return; }
+  const s = STATUS;
+  $("#subjudul").textContent = s.terhubung ? "@" + s.username : "belum terhubung ke Threads";
+  const chips = [];
+  chips.push(s.terhubung ? `<span class="chip hijau">terhubung</span>` : `<span class="chip merah">belum terhubung</span>`);
+  if (s.sisa_hari_token != null) chips.push(`<span class="chip ${s.sisa_hari_token < 7 ? "merah" : ""}">token ${s.sisa_hari_token} hari</span>`);
+  chips.push(`<span class="chip ${s.mode_konten === "langsung" ? "biru" : "kuning"}">otomatis: ${s.mode_konten === "langsung" ? "langsung terbit" : "tunggu setuju"}</span>`);
+  $("#chips").innerHTML = chips.join("");
+  const pj = s.penjadwal_windows;
+  $("#status-akun").innerHTML = `
+    <div>Akun: <b>${s.terhubung ? "@" + esc(s.username) : "belum terhubung"}</b>${s.nama ? " · " + esc(s.nama) : ""}</div>
+    ${s.galat ? `<div style="color:var(--aksen)">${esc(s.galat)}</div>` : ""}
+    <div>Token: ${s.sisa_hari_token == null ? "-" : s.sisa_hari_token + " hari (diperpanjang otomatis)"}</div>
+    <div>Konten otomatis hari ini: ${s.otomatis_hari_ini}/${s.maks_otomatis_per_hari}</div>
+    <div>Penjadwal Windows: ${pj ? "aktif, berikut " + esc(pj.berikut) : "belum dipasang"}</div>
+    ${s.batas_terbit ? `<div>Kuota 24 jam: post ${s.batas_terbit.quota_usage ?? "?"}/${(s.batas_terbit.config||{}).quota_total ?? "?"}, balasan ${s.batas_terbit.reply_quota_usage ?? "?"}/${(s.batas_terbit.reply_config||{}).quota_total ?? "?"}</div>` : ""}`;
+  const menunggu = (s.antrian.menunggu || 0) + (s.antrian.gagal || 0) + (s.antrian.sebagian || 0);
+  const jA = $("#jml-antrian"); jA.hidden = !menunggu; jA.textContent = menunggu;
+  const jT = $("#jml-tanggapan"); jT.hidden = !s.tanggapan_menunggu; jT.textContent = s.tanggapan_menunggu;
+  if (s.app_id && !$("#a-id").value) $("#a-id").value = s.app_id;
+  if (s.redirect_uri) $("#a-redirect").value = s.redirect_uri;
+  const p = await api("/api/pengaturan");
+  $("#s-mode").value = p.konten.mode; $("#s-label").value = String(p.konten.label_ai);
+  $("#s-balas").value = String(p.balasan.otomatis); $("#s-sebutan").value = String(p.tanggapan.sebutan_otomatis);
+  $("#topik").placeholder = p.konten.topik_bawaan || "Politik";
+}
+$("#b-segar").onclick = e => aksi(e.target, () => muatStatus(true), "Status diperbarui");
+const simpanSet = () => aksi(null, () => api("/api/pengaturan", {
+  konten:{mode:$("#s-mode").value, label_ai:$("#s-label").value === "true"},
+  balasan:{otomatis:$("#s-balas").value === "true"}, tanggapan:{sebutan_otomatis:$("#s-sebutan").value === "true"}
+}).then(() => muatStatus(false)), "Pengaturan disimpan");
+["#s-mode","#s-label","#s-balas","#s-sebutan"].forEach(id => $(id).onchange = simpanSet);
+
+// ---------- tulis ----------
+function panjangThreads(t){ let n = 0; for (const c of t){ const o = c.codePointAt(0); n += (o >= 0x2190 || o === 0x200D || o === 0xFE0F) ? new TextEncoder().encode(c).length : 1; } return n; }
+let tPratinjau;
+$("#teks").oninput = () => {
+  const n = panjangThreads($("#teks").value);
+  $("#hitung").textContent = `${n} / 500`;
+  $("#hitung").style.color = n > 500 ? "var(--aksen)" : "";
+  clearTimeout(tPratinjau);
+  tPratinjau = setTimeout(async () => {
+    const t = $("#teks").value.trim();
+    if (!t || panjangThreads(t) <= 500){ $("#pratinjau").innerHTML = ""; $("#info-pecah").textContent = ""; return; }
+    const h = await api("/api/pratinjau", {teks:t});
+    $("#info-pecah").textContent = `→ dipecah jadi ${h.bagian.length} bagian utas`;
+    $("#pratinjau").innerHTML = h.bagian.map((b, i) => `<div class="bagian"><span class="n">${h.panjang[i]}</span>${esc(b)}</div>`).join("");
+  }, 350);
+};
+function dataTulis(aksiNya){
+  return {teks:$("#teks").value, link:$("#link").value, topik:$("#topik").value, aksi:aksiNya,
+          jadwal: $("#jadwal").value ? $("#jadwal").value.replace("T", " ") : ""};
+}
+function bersihTulis(){ $("#teks").value = ""; $("#link").value = ""; $("#jadwal").value = ""; $("#teks").oninput(); }
+$("#b-terbit").onclick = e => { if (!confirm("Terbitkan sekarang ke Threads?")) return;
+  aksi(e.target, () => api("/api/tulis", dataTulis("terbit")).then(p => { bersihTulis(); muatStatus(false); return p; }),
+       p => p.status === "terbit" ? "Terbit di Threads ✓" : "Status: " + p.status + (p.galat ? " — " + p.galat : "")); };
+$("#b-jadwal").onclick = e => aksi(e.target, () => api("/api/tulis", dataTulis("jadwal")).then(p => { bersihTulis(); return p; }), p => "Dijadwalkan " + waktu(p.jadwal));
+$("#b-draf").onclick = e => aksi(e.target, () => api("/api/tulis", dataTulis("draf")).then(p => { bersihTulis(); return p; }), "Draf disimpan di Antrian");
+
+async function muatTitipan(){
+  const d = await api("/api/titipan");
+  $("#daftar-titipan").innerHTML = d.length ? d.map(t => `<div class="meta" style="justify-content:space-between;padding:4px 0"><span>${esc(t.topik)}</span><button class="b bahaya" data-hapus-titipan="${esc(t.id)}">Hapus</button></div>`).join("") : `<div class="kecil">Belum ada titipan.</div>`;
+}
+$("#b-titip").onclick = e => aksi(e.target, () => api("/api/titip", {topik:$("#titip-topik").value}).then(() => { $("#titip-topik").value = ""; return muatTitipan(); }), "Topik dititipkan");
+$("#daftar-titipan").onclick = e => { const id = e.target.dataset.hapusTitipan; if (id) aksi(e.target, () => api("/api/titipan/hapus", {id}).then(muatTitipan)); };
+
+// ---------- antrian ----------
+const LABEL = {draf:"draf", menunggu:"menunggu persetujuan", terjadwal:"terjadwal", proses:"sedang terbit", sebagian:"terbit sebagian", terbit:"terbit", gagal:"gagal", ditolak:"ditolak"};
+const WARNA = {menunggu:"kuning", terjadwal:"biru", terbit:"hijau", gagal:"merah", sebagian:"merah", ditolak:"", draf:"", proses:"biru"};
+const FILTER_A = {perlu:["menunggu","gagal","sebagian","draf"], terjadwal:["terjadwal","proses"], terbit:["terbit"], ditolak:["ditolak"], semua:null};
+const NAMA_FA = {perlu:"Perlu tindakan", terjadwal:"Terjadwal", terbit:"Terbit", ditolak:"Ditolak", semua:"Semua"};
+async function muatAntrian(){
+  try { ANTRIAN = await api("/api/antrian"); } catch(e){ pesan(e.message, true); return; }
+  $("#filter-antrian").innerHTML = Object.keys(FILTER_A).map(k => {
+    const n = FILTER_A[k] ? ANTRIAN.filter(p => FILTER_A[k].includes(p.status)).length : ANTRIAN.length;
+    return `<button data-f="${k}" class="${k === fAntrian ? "aktif" : ""}">${NAMA_FA[k]} (${n})</button>`; }).join("");
+  const daftar = ANTRIAN.filter(p => !FILTER_A[fAntrian] || FILTER_A[fAntrian].includes(p.status));
+  $("#daftar-antrian").innerHTML = daftar.length ? daftar.map(kartuPost).join("") : `<div class="kartu kosong">Tidak ada post di sini.</div>`;
+}
+function kartuPost(p){
+  const bisaUbah = ["draf","menunggu","terjadwal","gagal"].includes(p.status);
+  const sumber = (p.sumber || []).map(s => `<a href="${amanUrl(s.url)}" target="_blank" rel="noopener">${esc(s.judul || s.media || s.url)}</a>`).join(" · ");
+  return `<div class="kartu" data-id="${esc(p.id)}">
+    <div class="meta"><span class="chip ${WARNA[p.status] || ""}">${LABEL[p.status] || p.status}</span>
+      <span class="chip">${p.asal === "otomatis" ? "otomatis · " + esc(p.jenis) : "ketik sendiri"}</span>
+      ${p.label_ai ? `<span class="chip">label AI</span>` : ""}${p.topik ? `<span class="chip">${esc(p.topik)}</span>` : ""}
+      <span>${p.terbit ? "terbit " + waktu(p.terbit) : p.jadwal ? "jadwal " + waktu(p.jadwal) : "dibuat " + waktu(p.dibuat)}</span>
+      ${p.permalink ? `<a href="${amanUrl(p.permalink)}" target="_blank" rel="noopener">buka di Threads ↗</a>` : ""}</div>
+    <div class="isi">${p.bagian.map(b => `<div class="bagian"><span class="n ${panjangThreads(b) > 500 ? "lebih" : ""}">${panjangThreads(b)}</span>${esc(b)}</div>`).join("")}</div>
+    ${p.link ? `<div class="kecil">Link: <a href="${amanUrl(p.link)}" target="_blank" rel="noopener">${esc(p.link)}</a></div>` : ""}
+    ${sumber ? `<div class="kecil">Sumber: ${sumber}</div>` : ""}
+    ${p.catatan ? `<div class="kecil">Catatan: ${esc(p.catatan)}</div>` : ""}
+    ${p.galat ? `<div class="kecil" style="color:var(--aksen)">${esc(p.galat)}</div>` : ""}
+    <div class="tombol">
+      ${["menunggu","draf","gagal","sebagian"].includes(p.status) ? `<button class="b utama" data-a="terbitkan">${p.status === "sebagian" ? "Lanjutkan terbit" : "Setujui & terbitkan"}</button>` : ""}
+      ${["menunggu","draf"].includes(p.status) ? `<button class="b" data-a="jadwalkan">Jadwalkan…</button>` : ""}
+      ${bisaUbah ? `<button class="b" data-a="ubah">Ubah teks</button>` : ""}
+      ${["menunggu","draf","terjadwal","gagal"].includes(p.status) ? `<button class="b bahaya" data-a="tolak">Tolak</button>` : ""}
+      ${["draf","ditolak","gagal"].includes(p.status) ? `<button class="b bahaya" data-a="hapus">Hapus</button>` : ""}
+    </div></div>`;
+}
+$("#filter-antrian").onclick = e => { if (e.target.dataset.f){ fAntrian = e.target.dataset.f; muatAntrian(); } };
+$("#daftar-antrian").onclick = async e => {
+  const a = e.target.dataset.a; if (!a) return;
+  const kartu = e.target.closest("[data-id]"), id = kartu.dataset.id, p = ANTRIAN.find(x => x.id === id);
+  const selesai = () => { muatAntrian(); muatStatus(false); };
+  if (a === "terbitkan"){ if (!confirm("Terbitkan post ini ke Threads sekarang?")) return;
+    aksi(e.target, () => api("/api/post/terbitkan", {id}).then(h => { selesai(); return h; }), h => h.status === "terbit" ? "Terbit ✓" : "Status: " + h.status); }
+  if (a === "jadwalkan"){ const w = prompt("Jadwalkan kapan? (format: 2026-11-18 19:00)"); if (!w) return;
+    aksi(e.target, () => api("/api/post/terbitkan", {id, jadwal:w}).then(h => { selesai(); return h; }), h => "Dijadwalkan " + waktu(h.jadwal)); }
+  if (a === "tolak") aksi(e.target, () => api("/api/post/tolak", {id}).then(selesai), "Ditolak");
+  if (a === "hapus"){ if (!confirm("Hapus post ini dari antrian?")) return; aksi(e.target, () => api("/api/post/hapus", {id}).then(selesai), "Dihapus"); }
+  if (a === "ubah"){
+    kartu.querySelector(".isi").innerHTML = `<textarea class="ubah-teks">${esc(p.bagian.map(b => b.replace(/ \(\d+\/\d+\)$/, "")).join("\n\n"))}</textarea>`;
+    e.target.outerHTML = `<button class="b utama" data-a="simpan">Simpan teks</button>`;
+  }
+  if (a === "simpan") aksi(e.target, () => api("/api/post/ubah", {id, teks:kartu.querySelector(".ubah-teks").value}).then(selesai), "Teks disimpan");
+};
+
+// ---------- komentar ----------
+let KOMENTAR = [];
+$("#b-muat-komentar").onclick = e => aksi(e.target, async () => {
+  KOMENTAR = await api("/api/komentar");
+  $("#daftar-komentar").innerHTML = KOMENTAR.length ? KOMENTAR.map(c => `<div class="kartu" data-id="${esc(c.id)}" style="box-shadow:none">
+    <div class="meta"><b>@${esc(c.username)}</b><span>${waktu(c.waktu)}</span>${c.permalink ? `<a href="${amanUrl(c.permalink)}" target="_blank" rel="noopener">buka ↗</a>` : ""}</div>
+    <div class="kutip">Post: ${esc(c.post_teks)}</div>
+    ${c.membalas_teks ? `<div class="kutip">Membalas: ${esc(c.membalas_teks)}</div>` : ""}
+    <div class="bagian" style="border-left-color:var(--biru)">${esc(c.teks)}</div>
+    <textarea class="balas-teks" style="min-height:70px" placeholder="Tulis balasan…"></textarea>
+    <div class="tombol"><button class="b utama" data-k="balas">Balas</button><button class="b" data-k="abaikan">Abaikan</button><button class="b bahaya" data-k="sembunyikan">Sembunyikan</button></div></div>`).join("")
+    : `<div class="kosong">Semua komentar sudah ditangani 👍</div>`;
+  return KOMENTAR;
+}, h => h.length + " komentar belum ditangani");
+$("#daftar-komentar").onclick = e => {
+  const k = e.target.dataset.k; if (!k) return;
+  const kartu = e.target.closest("[data-id]"), id = kartu.dataset.id, c = KOMENTAR.find(x => x.id === id) || {};
+  const hapusKartu = () => { kartu.remove(); muatInteraksi(); };
+  if (k === "balas") aksi(e.target, () => api("/api/balas", {id, teks:kartu.querySelector(".balas-teks").value, username:c.username}).then(hapusKartu), "Balasan terkirim ✓");
+  if (k === "abaikan") aksi(e.target, () => api("/api/abaikan", {id, username:c.username}).then(hapusKartu), "Ditandai selesai");
+  if (k === "sembunyikan"){ if (!confirm("Sembunyikan komentar ini dari publik?")) return;
+    aksi(e.target, () => api("/api/sembunyikan", {id, username:c.username}).then(hapusKartu), "Disembunyikan"); }
+};
+async function muatInteraksi(){
+  const d = await api("/api/interaksi").catch(() => []);
+  const label = {balas:["dibalas","hijau"], abaikan:["diabaikan",""], sembunyikan:["disembunyikan","merah"]};
+  $("#daftar-interaksi").innerHTML = d.length ? d.map(x => `<div class="kartu" style="padding:12px">
+    <div class="meta"><span class="chip ${(label[x.aksi]||[])[1] || ""}">${(label[x.aksi]||[x.aksi])[0]}</span>${x.jenis ? `<span class="chip">${esc(x.jenis)}</span>` : ""}
+    ${x.username ? `<b>@${esc(x.username)}</b>` : ""}<span>${waktu(x.waktu)}</span></div>
+    ${x.teks ? `<div class="bagian">${esc(x.teks)}</div>` : ""}${x.alasan ? `<div class="kecil">${esc(x.alasan)}</div>` : ""}</div>`).join("")
+    : `<div class="kartu kosong">Belum ada interaksi.</div>`;
+}
+
+// ---------- tanggapan ----------
+const FILTER_T = {aktif:["perlu-draf","menunggu","manual"], terkirim:["terkirim"], ditolak:["ditolak"]};
+const LABEL_T = {"perlu-draf":["menunggu draf Claude","kuning"], menunggu:["draf siap, perlu persetujuan","biru"], manual:["salin & tempel sendiri","kuning"], terkirim:["terkirim","hijau"], ditolak:["ditolak",""]};
+async function muatTanggapan(){
+  try { TANGGAPAN = await api("/api/tanggapan"); } catch(e){ pesan(e.message, true); return; }
+  $("#filter-tanggapan").innerHTML = Object.keys(FILTER_T).map(k => `<button data-f="${k}" class="${k === fTanggapan ? "aktif" : ""}">${{aktif:"Aktif",terkirim:"Terkirim",ditolak:"Ditolak"}[k]} (${TANGGAPAN.filter(t => FILTER_T[k].includes(t.status)).length})</button>`).join("");
+  const d = TANGGAPAN.filter(t => FILTER_T[fTanggapan].includes(t.status));
+  $("#daftar-tanggapan").innerHTML = d.length ? d.map(t => `<div class="kartu" data-id="${esc(t.id)}">
+    <div class="meta"><span class="chip ${LABEL_T[t.status][1]}">${LABEL_T[t.status][0]}</span><span class="chip">${t.asal === "titipan" ? "titipan Anda" : esc(t.asal)}</span>
+      ${t.username ? `<b>@${esc(t.username)}</b>` : ""}<span>${waktu(t.dibuat)}</span>${t.url ? `<a href="${amanUrl(t.url)}" target="_blank" rel="noopener">buka utas ↗</a>` : ""}</div>
+    ${t.teks_utas ? `<div class="kutip">${esc(t.teks_utas)}</div>` : ""}${t.catatan ? `<div class="kecil">Catatan: ${esc(t.catatan)}</div>` : ""}
+    ${t.status === "perlu-draf" ? `<div class="kecil">Draf akan ditulis Claude pada putaran balas berikutnya.</div>`
+      : `<textarea class="draf" style="min-height:90px" ${["terkirim","ditolak"].includes(t.status) ? "readonly" : ""}>${esc(t.draf)}</textarea>`}
+    <div class="tombol">
+      ${t.status === "menunggu" ? `<button class="b utama" data-k="setujui">${t.media_id ? "Setujui & kirim" : "Setujui (salin manual)"}</button>` : ""}
+      ${t.status === "manual" ? `<button class="b utama" data-k="salin">Salin & buka utas</button><button class="b" data-k="terkirim">Tandai sudah dikirim</button>` : ""}
+      ${["perlu-draf","menunggu","manual"].includes(t.status) ? `<button class="b bahaya" data-k="tolak">Tolak</button>` : ""}
+    </div></div>`).join("") : `<div class="kartu kosong">Tidak ada tanggapan di sini.</div>`;
+}
+$("#filter-tanggapan").onclick = e => { if (e.target.dataset.f){ fTanggapan = e.target.dataset.f; muatTanggapan(); } };
+$("#b-titip-utas").onclick = e => aksi(e.target, () => api("/api/tanggapan/titip", {url:$("#u-url").value, teks:$("#u-teks").value, catatan:$("#u-catatan").value})
+  .then(h => { $("#u-url").value = $("#u-teks").value = $("#u-catatan").value = ""; muatTanggapan(); return h; }), h => h.jumlah + " utas dititipkan");
+$("#daftar-tanggapan").onclick = async e => {
+  const k = e.target.dataset.k; if (!k) return;
+  const kartu = e.target.closest("[data-id]"), id = kartu.dataset.id, t = TANGGAPAN.find(x => x.id === id);
+  const draf = kartu.querySelector(".draf") ? kartu.querySelector(".draf").value : "";
+  const selesai = () => { muatTanggapan(); muatStatus(false); };
+  if (k === "setujui"){ if (t.media_id && !confirm("Kirim tanggapan ini ke utas tersebut?")) return;
+    aksi(e.target, () => api("/api/tanggapan/setujui", {id, teks:draf}).then(h => { selesai(); return h; }), h => h.status === "terkirim" ? "Tanggapan terkirim ✓" : "Disetujui — salin & tempel di Threads"); }
+  if (k === "salin"){ try { await navigator.clipboard.writeText(draf); pesan("Draf disalin. Tempel di kolom balasan utas."); } catch(_){ pesan("Gagal menyalin, salin manual dari kotak teks.", true); }
+    if (t.url) window.open(t.url, "_blank", "noopener"); }
+  if (k === "terkirim") aksi(e.target, () => api("/api/tanggapan/tandai", {id, status:"terkirim"}).then(selesai), "Ditandai terkirim");
+  if (k === "tolak") aksi(e.target, () => api("/api/tanggapan/tandai", {id, status:"ditolak"}).then(selesai), "Ditolak");
+};
+
+// ---------- akun ----------
+$("#b-izin").onclick = e => aksi(e.target, async () => {
+  const h = await api("/api/akun/aplikasi", {app_id:$("#a-id").value, app_secret:$("#a-secret").value, redirect_uri:$("#a-redirect").value});
+  window.open(h.url_izin, "_blank", "noopener"); return h;
+}, "Halaman izin dibuka di tab baru");
+$("#b-hubung").onclick = e => aksi(e.target, () => api("/api/akun/kode", {alamat:$("#a-alamat").value}).then(h => { $("#a-alamat").value = ""; muatStatus(true); return h; }), h => "Terhubung sebagai @" + h.username);
+$("#b-token").onclick = e => aksi(e.target, () => api("/api/akun/token", {token:$("#a-token").value}).then(h => { $("#a-token").value = ""; muatStatus(true); return h; }), h => "Terhubung sebagai @" + h.username);
+$("#b-salin-bio").onclick = async () => { try { await navigator.clipboard.writeText($("#bio").textContent); pesan("Bio disalin"); } catch(_){ pesan("Gagal menyalin", true); } };
+
+muatStatus(false); muatTitipan();
+</script>
+</body>
+</html>

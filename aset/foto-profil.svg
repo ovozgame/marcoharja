@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <linearGradient id="latar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d3157"/>
+      <stop offset="1" stop-color="#0f1c35"/>
+    </linearGradient>
+    <radialGradient id="cahaya" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#36548a" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#36548a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="kawung" width="64" height="64" patternUnits="userSpaceOnUse">
+      <g fill="#e2b04f" opacity="0.32">
+        <ellipse cx="32" cy="17" rx="8" ry="13"/>
+        <ellipse cx="32" cy="47" rx="8" ry="13"/>
+        <ellipse cx="17" cy="32" rx="13" ry="8"/>
+        <ellipse cx="47" cy="32" rx="13" ry="8"/>
+      </g>
+      <circle cx="32" cy="32" r="3" fill="#e2b04f" opacity="0.5"/>
+      <circle cx="0" cy="0" r="4" fill="#e2b04f" opacity="0.25"/>
+      <circle cx="64" cy="0" r="4" fill="#e2b04f" opacity="0.25"/>
+      <circle cx="0" cy="64" r="4" fill="#e2b04f" opacity="0.25"/>
+      <circle cx="64" cy="64" r="4" fill="#e2b04f" opacity="0.25"/>
+    </pattern>
+    <clipPath id="badan">
+      <path d="M140 1080 C150 905 255 838 405 812 L675 812 C825 838 930 905 940 1080 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- latar -->
+  <rect width="1080" height="1080" fill="url(#latar)"/>
+  <circle cx="540" cy="500" r="430" fill="url(#cahaya)"/>
+  <!-- grafik batang naik (data) -->
+  <g fill="#ffffff" opacity="0.07">
+    <rect x="96" y="640" width="54" height="300" rx="10"/>
+    <rect x="168" y="580" width="54" height="360" rx="10"/>
+    <rect x="858" y="520" width="54" height="420" rx="10"/>
+    <rect x="930" y="440" width="54" height="500" rx="10"/>
+  </g>
+  <polyline points="110,560 195,505 300,530 420,430" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g transform="translate(540 600) scale(1.2) translate(-540 -585)">
+  <g transform="translate(0 -45)">
+  <!-- badan: kemeja batik -->
+  <path d="M140 1080 C150 905 255 838 405 812 L675 812 C825 838 930 905 940 1080 Z" fill="#8b2b2b"/>
+  <rect x="140" y="800" width="800" height="280" fill="url(#kawung)" clip-path="url(#badan)"/>
+  <!-- bayangan bahu -->
+  <path d="M140 1080 C150 905 255 838 405 812 L430 812 C330 850 250 930 232 1080 Z" fill="#000" opacity="0.12"/>
+  <!-- kancing depan -->
+  <path d="M540 860 L540 1080" stroke="#6a1f1f" stroke-width="6"/>
+  <circle cx="540" cy="930" r="8" fill="#e9d7b0"/>
+  <circle cx="540" cy="1010" r="8" fill="#e9d7b0"/>
+
+  </g>
+  <!-- leher -->
+  <path d="M470 690 L470 770 C490 810 590 810 610 770 L610 690 Z" fill="#b7784b"/>
+  <path d="M470 680 C500 728 580 728 610 680 L610 712 C580 752 500 752 470 712 Z" fill="#000" opacity="0.14"/>
+
+  <g transform="translate(0 -45)">
+  <!-- kerah -->
+  <path d="M455 790 L540 872 L430 870 L405 812 Z" fill="#6f2020"/>
+  <path d="M625 790 L540 872 L650 870 L675 812 Z" fill="#6f2020"/>
+  <path d="M455 790 L540 872" stroke="#a84040" stroke-width="5"/>
+  <path d="M625 790 L540 872" stroke="#a84040" stroke-width="5"/>
+
+  <!-- pin merah putih -->
+  <g transform="translate(700 920) rotate(-6)">
+    <rect x="0" y="0" width="56" height="38" rx="6" fill="#ffffff"/>
+    <path d="M6 0 H50 A6 6 0 0 1 56 6 V19 H0 V6 A6 6 0 0 1 6 0 Z" fill="#d7262c"/>
+  </g>
+
+  </g>
+  <!-- rambut samping -->
+  <ellipse cx="540" cy="455" rx="160" ry="118" fill="#1d1a19"/>
+
+  <!-- telinga -->
+  <ellipse cx="393" cy="540" rx="29" ry="44" fill="#c4845a"/>
+  <ellipse cx="687" cy="540" rx="29" ry="44" fill="#c4845a"/>
+  <ellipse cx="396" cy="542" rx="13" ry="24" fill="#a86b42" opacity="0.6"/>
+  <ellipse cx="684" cy="542" rx="13" ry="24" fill="#a86b42" opacity="0.6"/>
+
+  <!-- wajah -->
+  <path d="M396 470 C396 382 458 332 540 332 C622 332 684 382 684 470 L684 545 C684 628 622 700 540 706 C458 700 396 628 396 545 Z" fill="#c98b5b"/>
+  <!-- bayangan sisi kanan wajah -->
+  <path d="M600 345 C655 370 684 415 684 470 L684 545 C684 628 622 700 540 706 C600 680 640 620 642 545 L642 470 C642 420 630 380 600 345 Z" fill="#000" opacity="0.07"/>
+  <!-- pipi -->
+  <circle cx="447" cy="603" r="24" fill="#de7a5c" opacity="0.22"/>
+  <circle cx="633" cy="603" r="24" fill="#de7a5c" opacity="0.22"/>
+
+  <!-- alis -->
+  <path d="M447 484 C465 472 490 470 512 476" fill="none" stroke="#1d1a19" stroke-width="14" stroke-linecap="round"/>
+  <path d="M568 476 C590 470 615 472 633 484" fill="none" stroke="#1d1a19" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- mata -->
+  <ellipse cx="483" cy="534" rx="10" ry="12" fill="#1d1a19"/>
+  <ellipse cx="597" cy="534" rx="10" ry="12" fill="#1d1a19"/>
+  <circle cx="487" cy="529" r="3.5" fill="#ffffff"/>
+  <circle cx="601" cy="529" r="3.5" fill="#ffffff"/>
+
+  <!-- kacamata -->
+  <g fill="#ffffff" fill-opacity="0.10" stroke="#1d1a19" stroke-width="9">
+    <rect x="433" y="498" width="102" height="76" rx="30"/>
+    <rect x="545" y="498" width="102" height="76" rx="30"/>
+  </g>
+  <path d="M535 522 C538 514 542 514 545 522" fill="none" stroke="#1d1a19" stroke-width="8" stroke-linecap="round"/>
+  <path d="M433 520 L402 512" stroke="#1d1a19" stroke-width="8" stroke-linecap="round"/>
+  <path d="M647 520 L678 512" stroke="#1d1a19" stroke-width="8" stroke-linecap="round"/>
+  <path d="M448 510 L470 506" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+  <path d="M560 510 L582 506" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- hidung -->
+  <path d="M543 556 C538 580 528 596 532 604 C537 612 552 612 559 604" fill="none" stroke="#9f6239" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- kumis -->
+  <path d="M488 636 C502 616 528 614 540 624 C552 614 578 616 592 636 C572 632 554 636 540 634 C526 636 508 632 488 636 Z" fill="#1d1a19"/>
+  <!-- senyum -->
+  <path d="M507 654 C524 672 556 672 573 654" fill="none" stroke="#6b3524" stroke-width="7" stroke-linecap="round"/>
+  <!-- jenggot tipis -->
+  <path d="M500 690 C520 708 560 708 580 690 C572 700 556 708 540 708 C524 708 508 700 500 690 Z" fill="#1d1a19" opacity="0.55"/>
+
+  <!-- peci -->
+  <path d="M384 424 L398 300 C401 284 424 272 540 270 C656 272 679 284 682 300 L696 424 C640 444 440 444 384 424 Z" fill="#141416"/>
+  <path d="M398 300 C401 284 424 272 540 270 C656 272 679 284 682 300 C640 292 440 292 398 300 Z" fill="#2a2a2f"/>
+  <path d="M392 380 C450 392 630 392 688 380" fill="none" stroke="#26262b" stroke-width="6"/>
+  <path d="M420 300 L410 410" stroke="#ffffff" stroke-opacity="0.06" stroke-width="18" stroke-linecap="round"/>
+  </g>
+</svg>

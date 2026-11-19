@@ -5,7 +5,7 @@
     "mode": "langsung",
     "label_ai": false,
     "topik_bawaan": "Politik",
-    "maks_otomatis_per_hari": 7
+    "maks_otomatis_per_hari": 10
   },
   "balasan": {
     "otomatis": true,

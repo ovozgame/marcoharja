@@ -26,6 +26,7 @@ BANTUAN = """Marcoharja Threads — perintah:
   marco titip "topik"  |  marco titipan [--hapus ID] [--json]
 
   marco komentar [--jam 72] [--json]     komentar baru di post sendiri yang belum dibalas
+  marco tunggu-komentar [--maks-menit 8] [--jeda-detik 60] [--json]   tunggu komentar baru (rutin cloud)
   marco balas ID "teks" [--username u] [--jenis komentar|sebutan]   balas komentar/sebutan
   marco abaikan ID [--alasan ...]        tandai selesai tanpa membalas
   marco sembunyikan ID [--alasan ...]    sembunyikan komentar (spam, SARA, ancaman)
@@ -242,6 +243,28 @@ def cmd_komentar(a):
 def _teks(t):
     """Teks '-' berarti dibaca dari stdin (aman untuk teks berisi tanda kutip)."""
     return sys.stdin.read().strip() if t == "-" else t
+
+
+def cmd_tunggu_komentar(a):
+    """Tunggu sampai ada komentar baru yang belum ditangani (cek tiap --jeda-detik), paling lama --maks-menit.
+    Dipakai rutin cloud supaya balasan keluar dalam hitungan menit. Keluaran: daftar komentar (bisa kosong)."""
+    import time
+    batas = time.time() + a.maks_menit * 60
+    data = []
+    while True:
+        try:
+            data = ia.komentar_baru(jam=a.jam)
+        except GalatAPI as e:
+            log.warning(f"Cek komentar gagal: {e}")
+            data = []
+        if data or time.time() + a.jeda_detik > batas:
+            break
+        time.sleep(a.jeda_detik)
+    if a.json:
+        return _json(data)
+    for c in data:
+        _cetak(f"{c['id']}  @{c['username']}: {c['teks'][:120]}")
+    _cetak(f"{len(data)} komentar menunggu.")
 
 
 def cmd_balas(a):
@@ -483,6 +506,8 @@ def main(argv=None):
     s("titip", cmd_titip, (["topik"], {}))
     s("titipan", cmd_titipan, J, (["--hapus"], {}))
     s("komentar", cmd_komentar, J, (["--jam"], {"type": int}))
+    s("tunggu-komentar", cmd_tunggu_komentar, J, (["--jam"], {"type": int, "default": 72}),
+      (["--maks-menit"], {"type": float, "default": 8}), (["--jeda-detik"], {"type": int, "default": 60}))
     s("balas", cmd_balas, (["id"], {}), (["teks"], {}), (["--jenis"], {"default": "komentar"}),
       (["--paksa"], {"action": "store_true"}), (["--username"], {}))
     s("abaikan", cmd_abaikan, (["id"], {}), (["--alasan"], {"default": ""}), (["--username"], {}))

@@ -43,6 +43,6 @@ def info():
             "$i = $t | Get-ScheduledTaskInfo;"
             "'berikut=' + $i.NextRunTime; 'terakhir=' + $i.LastRunTime; 'hasil=' + $i.LastTaskResult; 'status=' + $t.State"
         )
-    except RuntimeError:
+    except (RuntimeError, OSError):  # OSError: bukan Windows (mis. rutin cloud Linux)
         return None
     return dict(b.split("=", 1) for b in out.splitlines() if "=" in b)

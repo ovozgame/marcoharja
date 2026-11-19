@@ -403,6 +403,18 @@ def cmd_balas_otomatis(a):
     _cetak(balas_otomatis.jalankan())
 
 
+def cmd_buka_token(a):
+    """Rutin cloud Claude: buka cloud/token.enc (butuh env MARCO_KUNCI) lalu pastikan akun tersambung."""
+    if not sinkron.buka_token(paksa=True) and not api.token():
+        raise RuntimeError("Token cloud tidak bisa dibuka (cek variabel MARCO_KUNCI).")
+    t = api.lengkapi_profil()
+    _cetak(f"Terhubung sebagai @{t['username']} (token sisa {api.sisa_hari_token()} hari).")
+
+
+def cmd_tutup_token(a):
+    _cetak("cloud/token.enc diperbarui." if sinkron.tutup_token() else "token tidak berubah.")
+
+
 def cmd_kunci_cloud(a):
     """Sekali saja: buat kunci enkripsi cloud (rahasia/kunci-cloud.txt) lalu enkripsi token ke cloud/token.enc."""
     import secrets as _s
@@ -433,7 +445,7 @@ def cmd_panel(a):
 MUTASI = {"tulis", "tambah-konten", "terbitkan", "hapus", "titip", "balas", "abaikan", "sembunyikan", "token", "login",
           "tanggapan-titip", "tanggapan-draf", "tanggapan-tambah", "tanggapan-setujui", "tanggapan-tolak", "jalan",
           "kunci-cloud", "balas-otomatis"}
-TANPA_TARIK = {"panel", "cloud", "jadwal", "periksa-konten"}
+TANPA_TARIK = {"panel", "cloud", "jadwal", "periksa-konten", "buka-token", "tutup-token"}
 
 
 def main(argv=None):
@@ -489,6 +501,8 @@ def main(argv=None):
     s("cloud", cmd_cloud, (["--konten"], {"action": "store_true"}))
     s("balas-otomatis", cmd_balas_otomatis)
     s("kunci-cloud", cmd_kunci_cloud, (["--baru"], {"action": "store_true"}))
+    s("buka-token", cmd_buka_token)
+    s("tutup-token", cmd_tutup_token)
     s("jadwal", cmd_jadwal, (["aksi"], {"choices": ["pasang", "hapus", "info"]}),
       (["--menit"], {"type": int, "default": 10}))
     s("panel", cmd_panel, (["--tanpa-buka"], {"action": "store_true"}))

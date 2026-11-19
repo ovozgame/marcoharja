@@ -7,16 +7,29 @@ Semua lewat **Threads API resmi Meta** (bukan bot yang meniru klik), jadi aman d
 Tidak memakai LLM lokal Anda (Ollama/Voz.AI): tulisan dibuat oleh Claude.
 
 ```
+ LAPTOP MATI PUN JALAN (GitHub Actions, repo privat ovozgame/marcoharja)
+ 07:07 09:07 ... 23:07 tiap 2 jam -> terbitkan post terjadwal (mis. stok 09:00 harian),
+                                     balas komentar pakai Claude (butuh secret ANTHROPIC_API_KEY),
+                                     sembunyikan spam/SARA, perpanjang token 60 hari
+
+ SAAT LAPTOP & APLIKASI CLAUDE MENYALA
  07:00 12:00 19:00   Tugas Claude "Marcoharja: konten"      -> cari isu politik yang lagi ramai, cek fakta, tulis 1 post
-                                                               -> terbit langsung / menunggu persetujuan (pilihan Anda)
- 09:30 12:30 15:30   Tugas Claude "Marcoharja: interaksi"   -> balas komentar (positif), sembunyikan spam/SARA,
- 18:30 21:30                                                   balas mention, draf tanggapan utas yang relevan
- tiap 10 menit       Tugas Windows \Marcoharja\Penjadwal    -> terbitkan post terjadwal, perpanjang token 60 hari
+ 09:30 12:30 15:30   Tugas Claude "Marcoharja: interaksi"   -> balas komentar, draf statement untuk utas titipan
+ 18:30 21:30
+ tiap 10 menit       Tugas Windows \Marcoharja\Penjadwal    -> sinkron data laptop <-> GitHub (git pull/push)
  kapan saja          Panel-Marcoharja.bat (127.0.0.1:3220)  -> ketik sendiri, setujui, balas manual, titip topik/utas
 ```
 
-Tugas Claude berjalan selama aplikasi Claude terbuka (yang terlewat dijalankan saat aplikasi dibuka lagi).
-Tugas Windows berjalan selama laptop menyala, tanpa aplikasi Claude.
+Data (antrian, komentar yang sudah ditangani, titipan) disimpan satu file per item di `data\` dan ikut repo GitHub,
+jadi laptop dan cloud saling tahu. Token Threads hanya masuk repo dalam bentuk terenkripsi (`cloud\token.enc`);
+kuncinya ada di `rahasia\kunci-cloud.txt` dan di secret GitHub `MARCO_KUNCI`.
+
+### Menyalakan balasan komentar saat laptop mati
+1. Buka **console.anthropic.com** → login → **Billing**: isi saldo (mis. $5) → **API Keys** → *Create Key*.
+2. Simpan kuncinya ke file `D:\clawd\marcoharja\rahasia\anthropic.txt` (folder ini tidak ikut GitHub),
+   lalu bilang ke Claude "pasang kunci anthropic" — atau isi sendiri di GitHub: repo **ovozgame/marcoharja** →
+   Settings → Secrets and variables → Actions → *New repository secret* → nama `ANTHROPIC_API_KEY`.
+3. Model: Claude Opus 5.5 (bisa diganti lewat secret/variabel `MARCO_MODEL`). Biaya hanya saat ada komentar.
 
 ## 1. Menyiapkan akun (sekali saja, ±20 menit)
 

@@ -3,7 +3,7 @@
   "dibuat": "2026-11-19T16:50:27+07:00",
   "asal": "otomatis",
   "jenis": "hitung",
-  "status": "terjadwal",
+  "status": "terbit",
   "bagian": [
     "APBN 2026 nyiapin Rp599,44 triliun buat bayar bunga utang.\nbunganya aja, belum cicilan pokoknya.\nkalau dibagi per hari, sekitar Rp1,6 triliun sehari.",
     "biar kebayang, anggaran kesehatan di APBN yang sama Rp244 triliun.\njadi yang kita bayar buat bunga hampir 2,5 kali lipat anggaran kesehatan.\ndibagi rata ke 284,67 juta penduduk, sekitar Rp2,1 juta per orang setahun. cuma buat bunga.",
@@ -46,9 +46,14 @@
   ],
   "jadwal": "2026-11-20T10:00:00+07:00",
   "catatan": "Rp599,44 T = alokasi bunga utang APBN 2026 (Dirjen PPR Suminto, Investor Trust 21/4/2026; sama dengan Nota Keuangan RAPBN 2026 di Detik). Ini pagu, bukan realisasi. Hitungan: 599,44 T / 365 = Rp1,64 T per hari. Kesehatan APBN 2026 Rp244 T (Detik, UU APBN 2026 diketok 23/9/2025); 599,44/244 = 2,46 kali. Penduduk 284,67 juta = hasil SUPAS 2025 (BPS, Mei 2026); 599,44 T / 284,67 juta = Rp2,11 juta per orang. Rp650,3 T = usulan di Nota Keuangan RAPBN 2027 (DDTC); APBN 2027 sudah disahkan 29/9/2026 tapi angka final bunga utang belum saya temukan, makanya ditulis 'diusulkan'.",
-  "post_ids": [],
-  "permalink": null,
-  "terbit": null,
+  "post_ids": [
+    "18581140975078809",
+    "18073019789788692",
+    "18125074975940570"
+  ],
+  "permalink": "https://www.threads.com/@marcoharja9/post/Df8-5ITlqzj",
+  "terbit": "2026-11-20T13:12:25+07:00",
   "galat": null,
-  "percobaan": 0
+  "percobaan": 0,
+  "mulai_proses": "2026-11-20T13:11:54+07:00"
 }

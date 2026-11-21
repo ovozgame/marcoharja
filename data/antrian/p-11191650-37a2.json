@@ -3,7 +3,7 @@
   "dibuat": "2026-11-19T16:50:27+07:00",
   "asal": "otomatis",
   "jenis": "jelaskan",
-  "status": "terjadwal",
+  "status": "terbit",
   "bagian": [
     "menurut BPS, orang yang pengeluarannya di atas Rp669.235 sebulan udah gak dihitung miskin.\nitu garis kemiskinan Maret 2026.\ndibagi 30 hari, sekitar Rp22 ribu sehari. buat makan, listrik, transport, sabun, sekolah anak. semuanya.",
     "nah, Rp22 ribu itu kira-kira cuma 1,6 kilo beras medium, pakai harga eceran tertinggi di Jawa Rp13.500 per kilo.\ndan beras memang porsi paling besar. di desa, beras nyumbang 24,6% dari garis kemiskinan. di kota 20,5%.",
@@ -40,9 +40,14 @@
   ],
   "jadwal": "2026-11-21T10:00:00+07:00",
   "catatan": "Garis kemiskinan Maret 2026 Rp669.235/kapita/bulan, kemiskinan 8,07% (BPS via CNN Indonesia 5/8/2026). Rp669.235/30 = Rp22.308 per hari. HET beras medium zona 1 (Jawa, Lampung, Sumsel, Bali, NTB, Sulawesi) Rp13.500/kg, naik dari Rp12.500 lewat Kepbadan 299/2025 yang diteken 22/8/2025 (Jawa Pos); Rp22.308/13.500 = 1,65 kg. Porsi beras: 24,60% perdesaan, 20,52% perkotaan (Kabar Bursa; Databoks juga 20,52% kota, ringkasan Databoks menulis 20,54%). Tidak dicek harga beras pasar terbaru November; post hanya pakai HET.",
-  "post_ids": [],
-  "permalink": null,
-  "terbit": null,
+  "post_ids": [
+    "18133081850503432",
+    "18041201693698602",
+    "18108629867202454"
+  ],
+  "permalink": "https://www.threads.com/@marcoharja9/post/Df_O_nxFbvB",
+  "terbit": "2026-11-21T10:11:36+07:00",
   "galat": null,
-  "percobaan": 0
+  "percobaan": 0,
+  "mulai_proses": "2026-11-21T10:11:04+07:00"
 }

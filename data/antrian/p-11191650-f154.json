@@ -3,7 +3,7 @@
   "dibuat": "2026-11-19T16:50:27+07:00",
   "asal": "otomatis",
   "jenis": "hitung",
-  "status": "terjadwal",
+  "status": "terbit",
   "bagian": [
     "take home pay anggota DPR Rp65,6 juta sebulan. itu rincian yang dibuka DPR September 2025, setelah tunjangan rumah Rp50 juta dihapus.\ngaris kemiskinan BPS per rumah tangga Rp3,09 juta sebulan. jadi penghasilan bersih satu anggota setara garis kemiskinan 21 keluarga.\ndi luar itu ada dana reses buat ke dapil, sekitar Rp500 juta per anggota tiap reses, 4 sampai 5 kali setahun.\nsaya gak minta wakil rakyat digaji kecil. tapi laporan reses tiap anggota harus dibuka per titik, biar warga bisa ngecek."
   ],
@@ -32,9 +32,12 @@
   ],
   "jadwal": "2026-11-22T10:00:00+07:00",
   "catatan": "Take home pay Rp65.595.730 dari rincian yang dipaparkan Wakil Ketua DPR Dasco 5/9/2025, tunjangan rumah Rp50 juta dihentikan per 31/8/2025 (Kontan 6/9/2025). Belum ketemu pengumuman resmi 2026 yang mengubah angka ini; ada artikel Kontan Mei 2026 yang masih menyebut tunjangan rumah, tapi itu tampak memakai data lama, jadi tidak dipakai. Garis kemiskinan rumah tangga Maret 2026 Rp3.091.866 (BPS via CNN Indonesia). 65.595.730/3.091.866 = 21,2. Dana reses: dari Rp702 juta jadi sekitar Rp500 juta per reses setelah putusan MKD, reses 4 sampai 5 kali setahun (CNN Indonesia 6/11/2025). Dana reses adalah dana kegiatan, bukan gaji, dan teks menulisnya begitu.",
-  "post_ids": [],
-  "permalink": null,
-  "terbit": null,
+  "post_ids": [
+    "18129989341902373"
+  ],
+  "permalink": "https://www.threads.com/@marcoharja9/post/DgBzwMLFgMU",
+  "terbit": "2026-11-22T10:10:57+07:00",
   "galat": null,
-  "percobaan": 0
+  "percobaan": 0,
+  "mulai_proses": "2026-11-22T10:10:46+07:00"
 }

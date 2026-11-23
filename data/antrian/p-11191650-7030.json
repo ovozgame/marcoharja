@@ -3,7 +3,7 @@
   "dibuat": "2026-11-19T16:50:27+07:00",
   "asal": "otomatis",
   "jenis": "jelaskan",
-  "status": "terjadwal",
+  "status": "terbit",
   "bagian": [
     "batas penghasilan bebas pajak (PTKP) kita masih Rp54 juta setahun, atau Rp4,5 juta sebulan.\nangka ini ditetapkan 2016 dan belum berubah sampai sekarang. gaji di atasnya mulai dipotong PPh 21.",
     "contoh gampangnya Jakarta.\nUMP Jakarta 2016 Rp3,1 juta, masih di bawah PTKP.\nUMP Jakarta 2026 udah Rp5,73 juta, naik hampir 85%.\nPTKP-nya diam di tempat. jadi pekerja lajang bergaji UMP di Jakarta sekarang ikut kena PPh 21, padahal hidupnya gak jadi lebih mewah. yang naik cuma harga-harga.",
@@ -47,9 +47,15 @@
   ],
   "jadwal": "2026-11-23T10:00:00+07:00",
   "catatan": "PTKP Rp54 juta (PMK 101/2016), 6,72 kali garis kemiskinan = ucapan Plt Dirjen SEF Hidayat Amir, kenaikan PTKP dikaji untuk 2027 tapi DJP belum tahu apakah berlaku 2027 (DDTC 13/11/2026). PPh 21 DTP untuk pekerja bergaji maks Rp10 juta di semua sektor, Januari sampai Desember 2027, sudah dapat persetujuan prinsip Presiden, PMK menyusul (Airlangga, DDTC 23/10/2026), makanya ditulis 'berencana'. UMP DKI 2016 Rp3.100.000 (Antara), UMP DKI 2026 Rp5.729.876 (Kompas TV); 5.729.876/3.100.000 = 1,848 (naik 84,8%). Cek lajang UMP Jakarta kena pajak: bruto setahun 68.758.512 dikurangi biaya jabatan 5% (3.437.926) dan iuran JHT 2% + JP 1% (2.062.755) = neto 63.257.831, di atas PTKP TK/0 54 juta, PKP 9.257.000 x 5% = sekitar Rp463 ribu setahun. Pekerja K/2 bergaji UMP Jakarta tidak kena, makanya teks menulis 'lajang'. Risiko kecil: kalau pemerintah mengumumkan PTKP baru minggu ini, bagian terakhir perlu disesuaikan.",
-  "post_ids": [],
-  "permalink": null,
-  "terbit": null,
+  "post_ids": [
+    "18159824476476332",
+    "18138322162588145",
+    "17979695390934518",
+    "18119132675115798"
+  ],
+  "permalink": "https://www.threads.com/@marcoharja9/post/DgEYmj2IFD4",
+  "terbit": "2026-11-23T10:11:50+07:00",
   "galat": null,
-  "percobaan": 0
+  "percobaan": 0,
+  "mulai_proses": "2026-11-23T10:11:14+07:00"
 }

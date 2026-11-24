@@ -3,7 +3,7 @@
   "dibuat": "2026-11-19T16:50:27+07:00",
   "asal": "otomatis",
   "jenis": "jelaskan",
-  "status": "terjadwal",
+  "status": "terbit",
   "bagian": [
     "banyak yang kaget, BPJS gratisnya (PBI) tiba-tiba nonaktif pas mau berobat.\njadi gini. status PBI sekarang ngikut data tunggal DTSEN. yang tercatat di luar desil 1 sampai 5 dianggap mampu, lalu dikeluarkan.",
     "masalahnya, datanya belum rapi.\nawal 2026 Mensos sendiri bilang ada 54 juta lebih warga desil 1 sampai 5 yang belum dapat PBI. sebaliknya, 15 juta lebih yang tergolong mampu masih terdaftar.\nBPK juga nemuin bantuan iuran jaminan kesehatan di 57 pemda belum pakai data peserta yang valid.",
@@ -40,9 +40,14 @@
   ],
   "jadwal": "2026-11-24T10:00:00+07:00",
   "catatan": "Penonaktifan berdasar pemutakhiran DTSEN, peserta di luar desil 1 sampai 5 tidak lagi memenuhi syarat; reaktivasi untuk yang dinonaktifkan paling lama 6 bulan lewat dinas sosial, untuk berobat bawa surat keterangan butuh layanan kesehatan; dasar Permensos 3/2026 (Kompas 29/10/2026, mengutip BPJS Kesehatan). Angka 54 juta lebih desil 1 sampai 5 belum PBI dan 15 juta lebih desil 6 sampai 10/non-desil masih PBI = ucapan Mensos Saifullah Yusuf di DPR 9/2/2026 (Kontan, Investor Trust), data pemutakhiran 2025. BPK IHPS I 2026: bantuan iuran jaminan kesehatan di 57 pemda belum berdasar data kepesertaan yang valid dan mutakhir (Republika 6/10/2026). Ada temuan BPK soal PIP (Rp535,46 miliar belum diaktivasi) tapi hanya ketemu di satu media (pojoksatu), jadi tidak dipakai.",
-  "post_ids": [],
-  "permalink": null,
-  "terbit": null,
+  "post_ids": [
+    "18136297171667034",
+    "18129926054293513",
+    "18117187961056983"
+  ],
+  "permalink": "https://www.threads.com/@marcoharja9/post/DgG9UiYjILz",
+  "terbit": "2026-11-24T10:11:02+07:00",
   "galat": null,
-  "percobaan": 0
+  "percobaan": 0,
+  "mulai_proses": "2026-11-24T10:10:34+07:00"
 }

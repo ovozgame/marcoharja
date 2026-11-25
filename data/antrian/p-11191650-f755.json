@@ -3,7 +3,7 @@
   "dibuat": "2026-11-19T16:50:27+07:00",
   "asal": "otomatis",
   "jenis": "apresiasi",
-  "status": "terjadwal",
+  "status": "terbit",
   "bagian": [
     "selamat Hari Guru.\nada satu kebijakan tahun ini yang menurut saya layak diakui. 231.246 guru PPPK paruh waktu bakal dapat kesempatan jadi PPPK penuh waktu, bertahap mulai 2027 sampai 2029.\ndi RAPBN 2027 juga disiapkan Rp23 triliun buat gaji guru dan nakes PPPK di daerah, jadi pemda gak nanggung sendirian.",
     "ini penting karena kondisinya memang berat. awal 2026 ada guru PPPK paruh waktu di Sumedang yang dilaporkan digaji Rp50 ribu sebulan. survei IDEAS 2024, 74% guru honorer bergaji di bawah Rp2 juta.\nyang belum beres, menurut Komisi X DPR masih ada sekitar 172 ribu honorer di sekolah negeri yang belum masuk PPPK. mereka jangan ketinggalan. dan mulai Januari 2027, gaji guru harus cair tepat waktu, jangan dirapel lagi."
@@ -39,9 +39,13 @@
   ],
   "jadwal": "2026-11-25T10:00:00+07:00",
   "catatan": "25 November = Hari Guru Nasional. 231.246 guru PPPK paruh waktu diberi kesempatan jadi penuh waktu tahun 2027 (MenPAN-RB Rini Widyantini, Katadata 18/8/2026). Rp23 T di RAPBN 2027 untuk gaji guru dan nakes PPPK di daerah (Ketua Banggar Said Abdullah), pergeseran 2027 sampai 2029 (Adde Rosi, Komisi X) (NU Online 29/9/2026). Sumedang Rp50 ribu per bulan awal 2026 dan survei IDEAS Mei 2024 (74% guru honorer di bawah Rp2 juta) dari Katadata 19/6/2026. 172 ribu honorer di sekolah negeri yang bukan PPPK paruh waktu = ucapan Abdul Fikri Faqih, Komisi X (Investor Trust 18/9/2026). Ada sumber lain yang menyebut sekitar 242 ribu guru (infopublik), tidak bisa dibuka, jadi pakai angka resmi KemenPAN-RB 231.246.",
-  "post_ids": [],
-  "permalink": null,
-  "terbit": null,
+  "post_ids": [
+    "17998237434060945",
+    "17942106366400476"
+  ],
+  "permalink": "https://www.threads.com/@marcoharja9/post/DgJiJcaFUkD",
+  "terbit": "2026-11-25T10:11:10+07:00",
   "galat": null,
-  "percobaan": 0
+  "percobaan": 0,
+  "mulai_proses": "2026-11-25T10:10:51+07:00"
 }
